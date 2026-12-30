@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-power="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>جمّع كمبيوترك، تصميم مقترح لـDigitech</title>
+<meta name="description" content="تصميم مقترح لمتجر Digitech من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="جمّع كمبيوترك، تصميم مقترح لـDigitech">
+<meta property="og:description" content="تصميم مقترح لمتجر Digitech من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(localStorage.getItem('dgt-power')=='false')document.documentElement.dataset.power='off'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800;900&family=Handjet:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body data-page="build">
+<script src="data.js"></script>
+<script src="base.js"></script>
+<script src="rig.js"></script>
+<main id="top">
+<div class="lab">
+  <div class="intro"><nav aria-label="مكانك بالموقع"><ol class="crumb"><li><a href="index.html">الرئيسية</a></li><li aria-current="page">جمّع كمبيوترك</li></ol></nav>
+    <h1>جمّع كمبيوترك</h1><p class="lede">اختار القطع وشوفها عم تركب جوا العلبة بقياسها الحقيقي. ويلي ما بيركب، منقلّك ليش.</p>
+    <div class="sets" id="sets" role="group" aria-label="ابدأ من جهاز جاهز"></div></div>
+  <div class="bench" id="bench">
+    <div class="wallb" id="wallb" role="img"></div><div class="plank"></div>
+    <div class="console"><button class="pwr" id="pwr" aria-pressed="false" aria-label="شغّل الجهاز"><i><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8M6.300 6.800a8 8 0 1 0 11.400 0"/></svg></i><span id="pwt">شغّل<br>الجهاز</span></button>
+      <div class="lcd2" aria-live="polite"><span id="wt">0 W</span><small id="wm">---</small></div>
+      <div class="sum2" id="sum2"></div><button class="nextb" id="nextb"></button></div>
+  </div>
+  <div class="list"><p class="lamp verdict" id="verdict" aria-live="polite"></p><ul id="slots"></ul><div id="tests"></div></div>
+</div>
+<section class="keep" id="keep" aria-labelledby="kh" hidden></section>
+</main>
+<div class="buybar" id="buybar"></div>
+<script>foot()</script>
+<script src="motion.js"></script>
+<script>
+const Q=new URLSearchParams(location.search), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, X=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`, PLUS=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+let b=Q.has('b')?openB(Q.get('b')):Q.has('set')?{...(SETS.find(s=>s.k==Q.get('set'))?.b||{})}:openB(mem.get('rig','')), on=false, lit=false;
+if(Q.has('add')){const p=by(Q.get('add')),s=p&&SLOTS.find(s=>inKit(s.k,p));if(s){const n={...openB(mem.get('rig','')),[s.k]:p.id};if(s.k=='ram'&&FIT[p.id].st>1)delete n.x2;b=checks(n).some(c=>c.st=='bad')?{[s.k]:p.id}:n}}
+const ORDER=['case','board','cpu','ram','ssd','cool','gpu','psu'], slot=k=>SLOTS.find(s=>s.k==k), nextK=()=>needs2(b)[0]?.k;
+const list3=a=>a.length<2?a.join(''):a.slice(0,-1).join('، ')+' و'+a.at(-1);
+/* fresh: القطع يلي لازم تنزل هلق بالحركة */
+function draw(fresh=[]){
+  const c=checks(b), W=$('#wallb'); W.innerHTML=rigHTML(b); const r=W.firstElementChild;
+  r.classList.toggle('on',on); if(lit)r.classList.add('first');
+  if(fresh.length&&!calm){r.classList.add('fresh');r.querySelectorAll('.pt').forEach(e=>{const i=fresh.indexOf(e.dataset.k);i<0?e.style.animation='none':e.style.setProperty('--i',i)});if(!fresh.includes('cool'))r.querySelectorAll('.tube').forEach(e=>e.style.animation='none')}
+  c.filter(x=>x.st=='bad').forEach(x=>x.ks.forEach(k=>r.querySelectorAll(`.pt[data-k="${k}"]`).forEach(e=>e.classList.add('bad'))));
+  if(packB(b))r.querySelector(`.gap[data-k="${nextK()}"]`)?.classList.add('next');
+  W.setAttribute('aria-label',packB(b)?'العلبة وفيها: '+list3(SLOTS.filter(s=>b[s.k]).map(s=>by(b[s.k]).n)):'علبة فاضية');
+}
+function meter(anim){
+  const w=watts(b),m=FIT[b.psu]?.w,put=v=>$('#wt').textContent=v+' W'; $('#wm').textContent=m?'/ '+m:'---';
+  if(!anim||calm)return put(w); const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1300);put(Math.round(w*(1-(1-k)**3)));if(k<1&&on)requestAnimationFrame(f);else put(watts(b))})(t0);
+}
+function verdict(){
+  const c=checks(b),n=needs2(b),bad=c.filter(x=>x.st=='bad'),out=SLOTS.filter(s=>b[s.k]&&!by(b[s.k]).ok).map(s=>s.n);
+  if(!packB(b))return['off','العلبة فاضية. ابدأ من جهاز جاهز، أو اختار أول قطعة.'];
+  if(bad.length)return['bad',bad[0].t+'.'];
+  if(n.length)return['warn','لسا ناقصه: '+list3(n.map(s=>s.n))+'.'];
+  const tail=out.length?` ${list3(out)} مو ${out.length>1?'متوفرين':'متوفر'} هلق، ومنقلّك إيمتى ${out.length>1?'بيرجعوا':'بيرجع'}.`:'';
+  if(c.some(x=>x.st=='ask'))return['ask','الجهاز كامل. في معلومة وحدة بدها تأكيد من الفني.'+tail];
+  if(c.some(x=>x.st=='warn'))return['warn','الجهاز كامل وبيشتغل، وفي ملاحظة تحت بتهمّك.'+tail];
+  return['ok','الجهاز كامل، وكل القطع بتركب مع بعضها.'+tail];
+}
+function paintB(){
+  const c=checks(b),[vs,vt]=verdict(),nk=nextK(),T=cost(b),full=!needs2(b).length,bad=c.some(x=>x.st=='bad');
+  $('#verdict').className='lamp verdict '+vs; $('#verdict').textContent=vt;
+  $('#sets').innerHTML=SETS.map(s=>`<button data-set="${s.k}" aria-pressed="${packB(s.b)==packB(b)}"><b>${s.n}</b><span>${s.d}</span></button>`).join('');
+  $('#slots').innerHTML=SLOTS.map(s=>{const p=by(b[s.k]),x=c.filter(x=>x.ks[0]==s.k&&x.st!='ok').sort((a,z)=>WORST.indexOf(a.st)-WORST.indexOf(z.st))[0],opt=s.k=='gpu'&&b.cpu&&FIT[b.cpu].igp;
+    return `<li class="slot${p?'':' void'}${s.k==nk?' up':''}"><button class="sl" data-pick="${s.k}"><span class="im">${p?pic(p):PLUS}</span><span><small>${s.n}${opt&&!p?'، مو ضروري لهالمعالج':''}</small><b>${p?p.n:s.d}</b>${p?mod(p):''}</span>${p?price(p.u,s.k=='ram'&&b.x2?2:1):'<span class="pickw">اختار</span>'}</button>${p?`<button class="rm" data-rm="${s.k}" aria-label="شيل ${p.n}">${X}</button>`:''}${p&&s.k=='ram'&&FIT[p.id].st==1?`<div class="x2" role="group" aria-label="كم قطعة رام"><button data-x2="0" aria-pressed="${!b.x2}">قطعة وحدة</button><button data-x2="1" aria-pressed="${!!b.x2}">قطعتين، ${FIT[p.id].gb*2}GB</button></div>`:''}${x?`<p class="lamp ${x.st}">${x.t}.</p>`:p&&!p.ok?'<p class="lamp off">مو متوفر هلق</p>':''}</li>`}).join('');
+  const sorted=[...c].sort((a,z)=>WORST.indexOf(a.st)-WORST.indexOf(z.st));
+  $('#tests').innerHTML=c.length?`<h2>شو فحصنا</h2><ul class="tests">${sorted.map(x=>`<li class="lamp ${x.st}">${x.t}</li>`).join('')}</ul><p class="sure2">الفحص من مواصفات الشركات. والفني بيراجع كل تجميعة قبل ما نجهّزها.</p>`:'';
+  $('#sum2').innerHTML=`<div class="price">${T.main}<small>${T.alt}</small></div>`;
+  const nb=`${full&&!bad?WA+'ابعت التجميعة':bad?'شوف شو ما بيركب':`اختار ${slot(nk).n}`}`; $('#nextb').innerHTML=nb; $('#nextb').className='nextb'+(full&&!bad?' send':'');
+  $('#buybar').innerHTML=`<div class="price">${T.main}<small>${T.alt}</small></div><button class="add" id="nextc"${full&&!bad?' style="background:var(--green)"':''}>${full&&!bad?'ابعت التجميعة':bad?'شوف المشكلة':'اختار '+slot(nk).n}</button>`;
+  const u=full&&P.filter(p=>p.w&&p.ok).sort((a,z)=>a.w-z.w).find(p=>p.w>=(watts(b)+30)*1.25); $('#keep').hidden=!u;
+  if(u)$('#keep').innerHTML=`<div class="wrap"><div><h2 id="kh">ولما تقطع الكهربا؟</h2><p class="lede">جهازك مع شاشة بياخد لحد <span class="ltr">${watts(b)+30}W</span>. هاد الـUPS بيخليه شغّال لتحفظ شغلك.</p></div><div class="mini"><a href="${url(u)}" tabindex="-1" aria-hidden="true">${pic(u)}</a><div><h3><a href="${url(u)}">${u.n}</a></h3>${mod(u)}</div><div class="buy">${price(u.u)}${ctl(u.id)}</div></div></div>`;
+}
+function set(nb,fresh){
+  b=nb; const was=on; on=lit=false; $('#pwr').setAttribute('aria-pressed',false); $('#pwt').innerHTML='شغّل<br>الجهاز';
+  mem.set('rig',packB(b)); try{history.replaceState(null,'',packB(b)?'?b='+packB(b):location.pathname)}catch{}
+  draw(fresh); paintB(); meter(); return was;
+}
+function start(){
+  const n=needs2(b),bad=checks(b).find(x=>x.st=='bad');
+  if(on){on=lit=false;draw();$('#pwr').setAttribute('aria-pressed',false);$('#pwt').innerHTML='شغّل<br>الجهاز';return}
+  if(n.length||bad){const e=$('#bench');e.classList.remove('fail');void e.offsetWidth;e.classList.add('fail');return toast(bad?'ما بيشتغل. '+bad.t+'.':'ما بيشتغل بعد. ناقصه: '+list3(n.map(s=>s.n))+'.')}
+  on=lit=true; $('#pwr').setAttribute('aria-pressed',true); $('#pwt').innerHTML='الجهاز<br>شغّال'; draw(); lit=false; meter(true);
+}
+let pk=null;
+function choose(k){
+  pk=k; const s=slot(k), mine=x=>checks({...b,[k]:x.id}).filter(c=>c.ks.includes(k)).sort((a,z)=>WORST.indexOf(a.st)-WORST.indexOf(z.st));
+  const rows=partsOf(k).map(p=>{const m=mine(p),t=m[0]; let st=t?.st||'',tx=t?t.t:''; if(st=='need'&&k=='cpu'){st='warn';tx='بدو كرت شاشة معه'} if(st=='ok')tx=m.length>1?'بيركب مع كل قطعك':t.t; return{p,st,tx}})
+    .sort((a,z)=>(a.st=='bad')-(z.st=='bad')||z.p.ok-a.p.ok||a.p.u-z.p.u);
+  sheet('اختار '+s.n,rows.map(({p,st,tx})=>`<button class="opt" data-take="${p.id}" aria-pressed="${b[k]==p.id}"${st=='bad'?' disabled':''}><span class="im">${pic(p)}</span><span><b>${p.n}</b>${mod(p)}<span class="fx">${p.s}</span></span>${price(p.u)}${st?`<span class="lamp ${st}">${st=='bad'?'ما بيركب. ':''}${tx}</span>`:''}${p.ok?'':'<span class="lamp off">مو متوفر هلق</span>'}</button>`).join(''));
+}
+let fit=true;
+function send(){
+  const T=cost(b), li=SLOTS.filter(s=>b[s.k]).map(s=>{const p=by(b[s.k]),q=s.k=='ram'&&b.x2?2:1;return `<li><span>${q>1?'2 × ':''}${p.n}<small>${mod(p)}</small></span><span>${money(p.u,q)}</span></li>`}).join('');
+  sheet('تجميعتك جاهزة',`<div class="chat"><div class="msg me">مرحبا، بدي هالتجميعة:<ul>${li}</ul><div class="sum"><span>المجموع</span><span>${T.main}</span></div><div class="who" id="fitm"></div></div></div>
+  <label class="tick2"><input type="checkbox" id="fit"${fit?' checked':''}><b>ركّبوه إلي</b><span>المحل بيأكّدلك الأجرة قبل</span></label>
+  <button class="wa" id="go">${WA}ابعت على واتساب</button><button class="call" id="cp">انسخ رابط التجميعة</button><p class="sure2">الفني بيراجع القطع، ومنأكّدلك السعر والتوفّر قبل أي دفعة.</p>`);
+  const m=()=>$('#fitm').textContent=fit?'التركيب: بدي تركّبوه إلي':'التركيب: بركّبه لحالي'; m();
+  $('#fit').addEventListener('change',e=>{fit=e.target.checked;m()});
+}
+const nextStep=()=>{const k=nextK();if(checks(b).some(x=>x.st=='bad'))return $('.slot .lamp.bad')?.scrollIntoView({block:'center'});k?choose(k):send()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return; const d=t.dataset;
+  if(t.id=='pwr')start();
+  else if(t.id=='nextb'||t.id=='nextc')nextStep();
+  else if(d.set){set({...SETS.find(s=>s.k==d.set).b},ORDER);$(`[data-set="${d.set}"]`).focus({preventScroll:true});if(innerWidth<1001)$('#bench').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+  else if(d.pick)choose(d.pick);
+  else if(d.take){const k=pk,n={...b,[k]:+d.take};if(k=='ram'&&FIT[n.ram].st>1)delete n.x2;$('#sheet').close();set(n,[k]);if($('#bench').getBoundingClientRect().bottom<200||$('#bench').getBoundingClientRect().top>innerHeight*.6)$('#bench').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});(innerWidth<1001?$('#nextb'):$(`[data-pick="${k}"]`)).focus({preventScroll:true})}
+  else if(d.rm){const n={...b};delete n[d.rm];if(d.rm=='ram')delete n.x2;set(n,[]);$(`[data-pick="${d.rm}"]`).focus({preventScroll:true})}
+  else if(d.x2!=null){const n={...b};+d.x2?n.x2=1:delete n.x2;set(n,['ram']);$(`[data-x2="${d.x2}"]`).focus({preventScroll:true})}
+  else if(t.id=='go'){$('#sheet').close();toast('بالموقع الحقيقي هون بيفتح واتساب والرسالة مكتوبة. بهالنموذج ما انبعت شي لحدا.')}
+  else if(t.id=='cp')(navigator.clipboard?.writeText(location.href)??Promise.reject()).then(()=>t.textContent='انتسخ الرابط',()=>t.textContent='ما قدرنا ننسخه. انسخه من شريط العنوان');
+});
+$('#wallb').addEventListener('click',e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k)choose(k)});
+hooks.paint.push(paintB); set(b,Q.has('set')?ORDER:[]); paint(); power(root.dataset.power=='on');
+const bar=()=>{const r=$('#nextb').getBoundingClientRect();$('#buybar').classList.toggle('on',r.bottom<120)};
+addEventListener('scroll',bar,{passive:true}); bar();
+</script>
+</body></html>

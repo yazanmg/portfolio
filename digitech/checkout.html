@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-power="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>إتمام الطلب، تصميم مقترح لـDigitech</title>
+<meta name="description" content="تصميم مقترح لمتجر Digitech من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="إتمام الطلب، تصميم مقترح لـDigitech">
+<meta property="og:description" content="تصميم مقترح لمتجر Digitech من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(localStorage.getItem('dgt-power')=='false')document.documentElement.dataset.power='off'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800;900&family=Handjet:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+</head>
+<body data-page="out">
+<script src="data.js"></script>
+<script src="base.js"></script>
+<main id="top" class="wrap">
+<section class="empty" id="empty" hidden><h1>طلبك فاضي</h1><p class="lede">ضيف قطعة من الرف، وبتلاقيها هون جاهزة للإرسال.</p><div class="cta"><a class="wa" href="category.html">شوف المنتجات</a></div></section>
+<form class="out" id="out" novalidate>
+  <div>
+    <h1>كمّل طلبك</h1>
+    <ul class="lines" id="lines"></ul>
+    <h2 id="gh">كيف بدك تستلم؟</h2>
+    <div class="pick" role="radiogroup" aria-labelledby="gh">
+      <label><input type="radio" name="how" value="shop" checked><b>من المحل</b><span>منخبّرك لما يجهز</span></label>
+      <label><input type="radio" name="how" value="ship"><b>توصيل</b><span>منأكّدلك الأجرة على واتساب</span></label>
+    </div>
+    <h2>لمين الطلب؟</h2>
+    <div class="flds">
+      <div class="fld"><label for="name">الاسم</label><input id="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+      <div class="fld"><label for="tel">رقم الموبايل</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09xx xxx xxx" aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+      <div class="fld" data-ship hidden><label for="gov">المحافظة</label><select id="gov" aria-describedby="e-gov"><option value="">اختار</option><option>دمشق</option><option>ريف دمشق</option><option>حلب</option><option>حمص</option><option>حماة</option><option>اللاذقية</option><option>طرطوس</option><option>إدلب</option><option>درعا</option><option>السويداء</option><option>القنيطرة</option><option>دير الزور</option><option>الرقة</option><option>الحسكة</option></select><span class="err" id="e-gov"></span></div>
+      <div class="fld" data-ship hidden><label for="adr">العنوان</label><input id="adr" autocomplete="street-address" placeholder="الحي، الشارع، أقرب نقطة معروفة" aria-describedby="e-adr"><span class="err" id="e-adr"></span></div>
+      <div class="fld full"><label for="txt">ملاحظة، إذا في</label><input id="txt" placeholder="مثلاً: اتصلوا بعد الـ5"></div>
+    </div>
+    <h2 id="ph">كيف بدك تدفع؟</h2>
+    <div class="pick" role="radiogroup" aria-labelledby="ph">
+      <label><input type="radio" name="pay" value="كاش عند الاستلام" checked><b>كاش</b><span>لما تستلم الطلب</span></label>
+      <label><input type="radio" name="pay" value="تحويل"><b>تحويل</b><span>منبعتلك التفاصيل على واتساب</span></label>
+    </div>
+  </div>
+  <div class="side"><div class="chat"><div class="msg me" id="msg"></div></div><button class="wa" id="send"></button><p>هي الرسالة يلي رح توصلنا. بدون حساب ولا كلمة سر.</p></div>
+</form>
+<section class="empty done" id="done" hidden tabindex="-1"><h1>طلبك جاهز</h1><p class="lede">بالموقع الحقيقي، هون بيفتح واتساب والرسالة مكتوبة. بهالنموذج ما انبعت شي لحدا.</p>
+<ol><li><span>بتبعت الرسالة من واتساب.</span></li><li><span>منأكّدلك السعر والتوفّر.</span></li><li><span id="lastst"></span></li></ol><div class="cta"><a class="wa" href="index.html">رجوع للرئيسية</a></div></section>
+</main>
+<script>foot()</script>
+<script src="motion.js"></script>
+<script>
+const v=i=>$('#'+i).value.trim(), how=()=>$('[name=how]:checked').value, pay=()=>$('[name=pay]:checked').value;
+const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\d]/g,'').replace(/^(00963|963)0?/,'0');
+$('#send').innerHTML=WA+'ابعت الطلب';
+function msg(){
+  const ship=how()=='ship', rows=[['الاستلام',ship?'توصيل'+(v('gov')||v('adr')?'، '+[v('gov'),v('adr')].filter(Boolean).join('، '):''):'من المحل'],['الدفع',pay()],['الاسم',v('name')],['الموبايل',v('tel')],['ملاحظة',v('txt')]].filter(r=>r[1]);
+  $('#msg').innerHTML=orderHTML()+`<div class="who">${rows.map(([a,b])=>`<div>${a}: <bdi>${esc(b)}</bdi></div>`).join('')}</div>`;
+}
+function lines(){
+  $('#empty').hidden=!!cart.size; $('#out').hidden=!cart.size; $('#out').style.display=cart.size?'':'none';
+  $('#lines').innerHTML=[...cart].map(([id,q])=>{const p=by(id);return `<li><a href="${url(p)}" tabindex="-1" aria-hidden="true">${pic(p)}</a><div><h3><a href="${url(p)}">${p.n}</a></h3>${mod(p)}</div>${ctl(id)}${price(p.u,q)}</li>`}).join(''); msg();
+}
+const rules={name:()=>v('name').length<2&&'اكتب اسمك لنعرف لمين الطلب.',tel:()=>!/^09\d{8}$/.test(digits(v('tel')))&&'اكتب رقم موبايل من 10 أرقام بيبلّش بـ09.',gov:()=>how()=='ship'&&!v('gov')&&'اختار المحافظة لنحسب أجرة التوصيل.',adr:()=>how()=='ship'&&v('adr').length<4&&'اكتب العنوان لنعرف وين نوصّل.'};
+const check=i=>{const m=rules[i]();$('#e-'+i).textContent=m||'';$('#'+i).setAttribute('aria-invalid',!!m);return !m};
+$('#out').addEventListener('input',e=>{const i=e.target.id;if(rules[i]&&$('#'+i).getAttribute('aria-invalid')=='true')check(i);
+  if(e.target.name=='how')$$('[data-ship]').forEach(x=>x.hidden=how()!='ship'); msg()});
+$('#out').addEventListener('submit',e=>{e.preventDefault();const bad=Object.keys(rules).filter(i=>!check(i));if(bad.length){$('#'+bad[0]).focus();return}
+  $('#lastst').textContent=how()=='ship'?'منوصّلك الطلب.':'بتستلم من المحل.'; $('#out').style.display='none'; $('#done').hidden=false; cart.clear(); mem.set('cart',[]); count(); scrollTo(0,0); $('#done').focus({preventScroll:true})});
+hooks.paint.push(()=>{if($('#done').hidden)lines()}); hooks.cart.push(lines); paint(); power(root.dataset.power=='on');
+</script>
+</body></html>
