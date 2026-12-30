@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>المنتج، تصميم مقترح لـSyrian Technology</title>
+<meta name="description" content="تصميم مقترح لمتجر Syrian Technology من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="المنتج، تصميم مقترح لـSyrian Technology">
+<meta property="og:description" content="تصميم مقترح لمتجر Syrian Technology من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(JSON.parse(localStorage.getItem("syt-night")))document.documentElement.setAttribute("data-night","")}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="expect" href="#rdy" blocking="render">
+</head>
+<body data-page="prod">
+<div id="hd"></div><main id="m"></main><div id="ft"></div>
+<script src="data.js"></script><script src="logo.js"></script><script src="base.js"></script><script src="viewer.js"></script>
+<script>
+const p=by(new URLSearchParams(location.search).get('id'))||by(886);document.title=p.n+'، تصميم مقترح لـSyrian Technology';document.body.className='t'+band(p.u);
+const V=[['main','الصورة'],['zoom','عن قرب'],...(p.d3?[['f','من قدّام'],...(/[lr]/.test(p.d3.f)?[[p.d3.f.match(/[lr]/)[0],'من الجنب']]:[]),...(p.d3.f.includes('t')?[['t','من فوق']]:[]),['3d','3D']]:[])];
+const PART=['gpu','cpu','board','ram','ssd','cool','psu','case'].includes(p.k)&&!(p.F&&p.F.ex);
+const near=P.filter(x=>x!=p&&!x.soon&&(isPC(p)?isPC(x):x.k==p.k)).sort((a,b)=>Math.abs(a.u-p.u)-Math.abs(b.u-p.u)).slice(0,4).sort((a,b)=>a.u-b.u);
+$('#m').innerHTML=`<div class="prod"><div class="vis t${band(p.u)}"><div class="stage" id="st"></div><div class="views" role="group" aria-label="صور المنتج">${V.map(([k,n],i)=>`<button data-v="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</div></div>
+<div class="inf"><a class="k" href="category.html?k=${p.k}">${kind(p.k).n}</a><h1>${lt(p.n)}</h1><p class="mdl"><span>${num(p)}</span><button id="cp">انسخه</button></p>
+${isPC(p)?`<p class="for">بينفع ${lt(FOR[p.t])}</p>`:`<p class="for">${lt(p.s)}</p>`}
+<div id="pr"></div><p>${p.soon?'<b>جاي قريباً.</b> احجزه من هلق.':p.used?'<b>مستعمل</b>، مفحوص وعليه كفالة.':'<b>جديد</b>، موجود هلق.'}</p>
+<div class="do"><button class="b1" data-add="${p.id}">ضيفه للطلب</button><button class="b2" data-demo>اسأل واتساب</button><button class="b2" data-demo>اتصل</button></div>
+<div class="do"><button class="tx" data-cmpb="${p.id}">ضيفه للمقارنة</button>${PART?`<a class="tx" style="margin-right:24px" href="build.html?b=${p.id}">ركّب جهاز على هالقطعة</a>`:''}</div>
+${p.k=='board'?'<p class="warn">اللوحات غالباً بتنباع مع معالج، مو لحالها.</p>':''}${p.q?'<p class="warn">اسم الجهاز ومواصفاته بصفحتهم مو متطابقين بالمعالج. تأكد من المحل قبل ما تطلب.</p>':''}
+${p.sp.length?`<h2>${isPC(p)?'شو جواته':'المواصفات'}</h2><table class="spec">${p.sp.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${lt(b)}</td></tr>`).join('')}</table>`:''}
+<h2>شو بتاخد معه</h2><ul class="facts">${p.w?`<li><b>الكفالة:</b> ${p.w}</li>`:''}${p.gift?'<li><b>هدايا:</b> سماعة وكيبورد وماوس وباد، مع تنزيل النظام والبرامج</li>':''}${p.u>=200?`<li id="ins"></li>`:''}<li><b>التوصيل:</b> على كل المحافظات. وبدمشق وريفها نص الأجرة للطلبات من ${inS(7500)} وفوق</li></ul></div></div>
+<section class="near"><h2>${isPC(p)?'قريب من هالسعر':`${kind(p.k).n} بنفس السعر`}</h2><div class="tiles rail" id="near"></div></section>`;
+const draw=()=>{$('#pr').innerHTML=price(p.u);if($('#ins'))$('#ins').innerHTML=`<b>التقسيط:</b> حوالي ${cur=='usd'?`<bdi>$${f(Math.ceil(p.u/36))}</bdi>`:inS(Math.ceil(syp(p.u)/36/50)*50)} بالشهر على 3 سنين، قبل ربح البنك`;$('#near').innerHTML=near.map(x=>tile(x)).join('')};draw();document.addEventListener('cur',draw);
+const st=$('#st');let v='main';
+const zoom=on=>{st.classList.toggle('z',on)};
+const at=e=>{const r=st.getBoundingClientRect();st.style.setProperty('--zx',(e.clientX-r.left)/r.width*100+'%');st.style.setProperty('--zy',(e.clientY-r.top)/r.height*100+'%')};
+function view(k,quiet){v=k;$$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));zoom(false);st.classList.toggle('can',k!='3d');
+  if(k=='3d'){st.innerHTML='<div class="d3"></div>';return view3d(st.firstChild,p)}
+  if(!(k=='zoom'&&st.querySelector('[data-m]')))st.innerHTML=k=='main'||k=='zoom'?`<img data-m class="${quiet?'':'in'}" src="img/${p.id}.webp" alt="${p.n}">`:`<img class="in" src="img/3d/${p.id}${k}.webp" alt="${p.n}، ${V.find(x=>x[0]==k)[1]}">`;
+  if(k=='zoom'){st.style.setProperty('--zx','50%');st.style.setProperty('--zy','38%');requestAnimationFrame(()=>requestAnimationFrame(()=>zoom(true)))}}
+$('.views').onclick=e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)};
+st.addEventListener('click',e=>{if(v=='3d')return;at(e);if(st.classList.contains('z'))view(v=='zoom'?'main':v,1);else if(v=='main'){view('zoom');requestAnimationFrame(()=>at(e))}else zoom(true)});
+st.addEventListener('pointermove',e=>{if(st.classList.contains('z')&&v!='3d')at(e)});
+$('#cp').onclick=async()=>{const t=String(p.m||p.id);try{await navigator.clipboard.writeText(t);toast('نسخنا الرقم.')}catch{toast('ما قدرنا ننسخه. الرقم: '+t)}};
+view('main',1);sync();tray();
+</script><i id="rdy" hidden></i></body></html>

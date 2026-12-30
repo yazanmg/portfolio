@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>إتمام الطلب، تصميم مقترح لـSyrian Technology</title>
+<meta name="description" content="تصميم مقترح لمتجر Syrian Technology من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="إتمام الطلب، تصميم مقترح لـSyrian Technology">
+<meta property="og:description" content="تصميم مقترح لمتجر Syrian Technology من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(JSON.parse(localStorage.getItem("syt-night")))document.documentElement.setAttribute("data-night","")}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="expect" href="#rdy" blocking="render">
+</head>
+<body data-page="ck">
+<div id="hd"></div><main id="m"></main><div id="ft"></div>
+<script src="data.js"></script><script src="logo.js"></script><script src="base.js"></script>
+<script>
+const GOV=['دمشق','ريف دمشق','حلب','حمص','حماة','اللاذقية','طرطوس','إدلب','درعا','السويداء','القنيطرة','دير الزور','الرقة','الحسكة'],PAY=['كاش','شركة تحويل','شام كاش','سيريتل كاش','MTN كاش','بطاقة بنك','تقسيط'];
+let F=mem.get('me',{n:'',p:'',g:'دمشق',h:'توصيل',a:'',y:'كاش'}),done=0;const opt=(a,v)=>a.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('');
+const side=()=>{const t=tot();document.body.className='t'+band(t.u);$('.lst').innerHTML=`<h2>طلبك</h2>${[...cart].map(([i,q])=>line(by(i),q)).join('')}<div class="sumr"><span>المجموع</span><div class="pr">${money(t.u)}<small>${other(t.u)}</small></div></div>${[...cart].some(([i])=>by(i).gift)?'<p class="gift">مع كل تجميعة: سماعة وكيبورد وماوس وباد، وتنزيل النظام.</p>':''}<p class="gift">${F.h=='توصيل'?(['دمشق','ريف دمشق'].includes(F.g)&&syp(t.u)>=7500?'التوصيل عليك بنص الأجرة، لأن طلبك فوق '+inS(7500)+'.':'أجرة التوصيل بيخبرك فيها المحل حسب العنوان.'):'بتستلم من فرع البحصة، ساروجا.'}</p>`};
+function draw(){
+  if(done)return;if(!cart.size){document.body.className='t1';$('#m').innerHTML=`<section class="done t1"><div><h1>طلبك فاضي</h1><p class="lead">قول معك كم، وبنفرجيك شو بيطلعلك.</p><a class="b1" href="index.html">حدّد ميزانيتك</a></div><button class="boss" style="margin:0" aria-label="شعار Syrian Technology">${LOGO()}</button></section>`;return}
+  if(!$('.ck'))$('#m').innerHTML=`<div class="ck"><form class="fill" novalidate><h1>عبّي الفراغات</h1><p class="sen">أنا <input name="n" aria-label="اسمك" placeholder="اسمك" autocomplete="name">، ورقمي <input name="p" aria-label="رقم موبايلك" placeholder="09xx xxx xxx" inputmode="tel" autocomplete="tel" dir="ltr">.<br>بدي <span class="se"><select name="h" aria-label="توصيل أو استلام">${opt(['توصيل','استلام من المحل'],F.h)}</select></span> <span id="adr">على <span class="se"><select name="g" aria-label="المحافظة">${opt(GOV,F.g)}</select></span>، <input class="w" name="a" aria-label="العنوان" placeholder="الحي وأقرب معلم" autocomplete="street-address"></span><br>وبدفع <span class="se"><select name="y" aria-label="طريقة الدفع">${opt(PAY,F.y)}</select></span>.</p><p class="err" role="alert"></p><div class="go"><button class="b1">ابعت الطلب واتساب</button><button type="button" class="b2" data-demo>كمّل بالتلفون</button></div></form><aside class="lst" aria-label="طلبك"></aside></div>`,bind();
+  side()}
+function bind(){const fm=$('.fill');['n','p','a'].forEach(k=>fm[k].value=F[k]);const upd=()=>{['n','p','h','g','a','y'].forEach(k=>F[k]=fm[k].value);$('#adr').hidden=F.h!='توصيل';mem.set('me',F);side()};
+  fm.oninput=e=>{e.target.classList.remove('bad');e.target.removeAttribute('aria-invalid');$('.err').textContent='';upd()};
+  fm.onsubmit=e=>{e.preventDefault();upd();const ph=F.p.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^(00)?963/,'0');const bad=!F.n.trim()?['n','اكتب اسمك لنعرف مين طالب.']:!/^09\d{8}$/.test(ph)?['p','رقم الموبايل لازم يكون 10 أرقام ويبلش بـ09.']:F.h=='توصيل'&&!F.a.trim()?['a','اكتب الحي وأقرب معلم ليوصلك الشوفير.']:0;
+    if(bad){const x=fm[bad[0]];x.classList.add('bad');x.setAttribute('aria-invalid','true');$('.err').textContent=bad[1];x.focus();return}
+    const t=tot();done=1;const nm=esc(F.n.trim().split(' ')[0]);$('#m').innerHTML=`<section class="done"><div><h1>تكرم، ${nm}</h1><p class="lead">بالموقع الحقيقي بيفتح واتساب ورسالتك جاهزة: ${t.n} ${t.n>1?'قطع':'قطعة'}، المجموع ${money(t.u)}، والدفع ${F.y}. هون تصميم للعرض، فما انبعت شي.</p><a class="b1" href="index.html">رجاع للرئيسية</a></div><button class="boss" style="margin:0" aria-label="شعار Syrian Technology">${LOGO()}</button></section>`;scrollTo(0,0);cart.clear();mem.set('cart',[]);sync();setTimeout(()=>tip($('.done .boss')),400)};upd()}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.addEventListener('cart',draw);document.addEventListener('cur',draw);draw();
+</script><i id="rdy" hidden></i></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>المقارنة، تصميم مقترح لـSyrian Technology</title>
+<meta name="description" content="تصميم مقترح لمتجر Syrian Technology من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="المقارنة، تصميم مقترح لـSyrian Technology">
+<meta property="og:description" content="تصميم مقترح لمتجر Syrian Technology من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(JSON.parse(localStorage.getItem("syt-night")))document.documentElement.setAttribute("data-night","")}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="tools.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="expect" href="#rdy" blocking="render">
+</head>
+<body data-page="cmp">
+<div id="hd"></div><main id="m"></main><div id="ft"></div>
+<dialog class="side" id="pick" aria-labelledby="pt"><header><h2 id="pt">ضيف للمقارنة</h2><button class="ic" data-close aria-label="سكّر"></button></header><div class="bd"></div></dialog>
+<script src="data.js"></script><script src="logo.js"></script><script src="base.js"></script>
+<script>
+$('#pick [data-close]').innerHTML=ico('x');
+/* قوة الكروت بالألعاب: ترتيب تقريبي حسب الفئة، للمقارنة بس */
+const GS={'RTX 3050':20,'RTX 3060':33,'RTX 5050':35,'GTX 1080 Ti':36,'RTX 5060':50,'RX 9060 XT':56,'RTX 5060 Ti':59,'RTX 5070':78,'RTX 5070 Ti':98,'RX 9070 XT':96,'RTX 5080':115,'RTX 5090':168},gs=p=>p.g?GS[p.g]:4,PX={'Full HD':2.07,'2K':3.69,DFHD:4.15,UWQHD:4.95,'4K':8.29};
+const PR=['مين أرخص؟',p=>p.u,p=>money(p.u),1,'الأرخص'],GA=['مين أقوى بالألعاب؟',gs,p=>p.g?`<bdi>${p.g}</bdi>`:'كرت مدمج',0,'الأقوى بالألعاب','ترتيب تقريبي حسب فئة الكرت.'];
+const M={pc:[GA,['مين بيفتح برامج أكتر سوا؟',p=>p.r,p=>`<bdi>${p.r}GB</bdi> رام`,0,'الأحسن لفتح برامج كتير'],['مين بيساع ملفات أكتر؟',p=>p.d,p=>`<bdi>${gbs(p.d)}</bdi>`,0,'الأوسع تخزين'],PR],
+gpu:[GA,['مين ذاكرته أكبر؟',p=>p.v,p=>`<bdi>${p.v}GB</bdi>`,0,'الأكبر ذاكرة'],['مين بيصرف كهربا أقل؟',p=>p.F.w,p=>`<bdi>${p.F.w}W</bdi>`,1,'الأوفر كهربا'],PR],
+cpu:[['مين أنويته أكتر؟',p=>p.co,p=>`${p.co} ${p.co>10?'نواة':'أنوية'}`,0,'الأكتر أنوية'],['مين سرعته أعلى؟',p=>p.hz,p=>`<bdi>${p.hz}GHz</bdi>`,0,'الأعلى سرعة'],['مين بيصرف كهربا أقل؟',p=>p.F.w,p=>`<bdi>${p.F.w}W</bdi>`,1,'الأوفر كهربا'],PR],
+board:[['مين فيها محلات رام أكتر؟',p=>p.F.sl,p=>`${p.F.sl} محلات`,0,'الأكتر محلات رام'],PR],ram:[['مين سعتها أكبر؟',p=>p.gb,p=>`<bdi>${p.gb}GB</bdi>`,0,'الأكبر سعة'],['مين أسرع؟',p=>p.mhz,p=>`<bdi>${p.mhz}MHz</bdi>`,0,'الأسرع'],PR],
+ssd:[['مين بيساع أكتر؟',p=>p.gb,p=>`<bdi>${gbs(p.gb)}</bdi>`,0,'الأوسع'],['مين أسرع؟',p=>p.rd,p=>`<bdi>${f(p.rd)}MB/s</bdi>`,0,'الأسرع'],PR],psu:[['مين قدرته أعلى؟',p=>p.F.w,p=>`<bdi>${p.F.w}W</bdi>`,0,'الأعلى قدرة'],PR],
+mon:[['مين صورتها أدق؟',p=>PX[p.res],p=>`<bdi>${p.res}</bdi>`,0,'الأدق صورة'],['مين حركتها أنعم؟',p=>p.hz,p=>`<bdi>${p.hz}Hz</bdi>`,0,'الأنعم حركة'],['مين أكبر؟',p=>p.inch,p=>`${p.inch} إنش`,0,'الأكبر'],PR]};
+const TRY=[[1701,1712],[963,2191,961],[1735,2445],[925,943]],nm=p=>isPC(p)&&p.g?`${p.n} (${p.id})`:p.n;
+const q=new URLSearchParams(location.search).get('ids');if(q){const a=[...new Set(q.split('-').map(Number))].filter(by);if(a.length)setP(a.filter(i=>grp(by(i))==grp(by(a[0]))).slice(0,4))}
+function draw(){const L=picks.map(by);history.replaceState(0,'',L.length?'?ids='+picks.join('-'):location.pathname);
+  if(!L.length){document.body.className='';$('#m').innerHTML=`<h1 class="h1">محتار بين مين ومين؟</h1><p class="lead wrap" style="padding-bottom:34px">افتح أي قسم وعلّم «قارنه» على اللي عاجبينك، لحد 4 سوا. أو جرّب وحدة من هدول:</p><div class="tiles">${TRY.map(a=>`<a class="tile t${band(by(a.at(-1)).u)}" href="?ids=${a.join('-')}"><div class="ph" style="grid-auto-flow:column">${a.slice(0,2).map(i=>`<img src="img/${i}.webp" alt="" style="max-width:100%;max-height:170px">`).join('')}</div><h3>${a.map(i=>lt(isPC(by(i))?by(i).g:by(i).n)).join('، أو ')}</h3></a>`).join('')}</div>`;return}
+  document.body.className='t'+band(L[0].u);const mt=M[grp(L[0])]||[PR],add=L.length<4?`<button class="col ad" data-ad>${ico('plus')}ضيف ${L.length<2?'واحد لتقارن':'كمان واحد'}</button>`:'';
+  const races=L.length<2?[]:mt.filter(([,v])=>L.every(p=>v(p)>0)).map(([h,v,t,lo,w,hint])=>{const V=L.map(v),mx=Math.max(...V),best=lo?Math.min(...V):mx,near=x=>v==gs?x>=mx*.93:x==best,W=L.filter((p,i)=>near(V[i]));return{near,h,V,t,mx,best,w,hint,W,tie:W.length==L.length}});
+  const say=()=>{const p=races.at(-1),A=races.slice(0,-1).filter(r=>!r.tie&&r.W.length==1),ch=p.W[0],tops=new Map;A.forEach(r=>{const x=r.W[0];tops.set(x,[...(tops.get(x)||[]),r.w])});const o=[];const dif=Math.max(...L.map(x=>x.u))-ch.u;
+    if(p.tie)o.push('نفس السعر.');else o.push(`الأرخص ${lt(nm(ch))}${tops.has(ch)?`، وهو كمان ${tops.get(ch).join('، و')}`:''}.`);[...tops].filter(([x])=>x!=ch||p.tie).forEach(([x,w])=>o.push(`${lt(nm(x))} هو ${w.join('، و')}${p.tie?'':`، بزيادة ${money(x.u-ch.u)}`}.`));if(!A.length&&!p.tie)o.push(`الباقي متل بعض بالمواصفات الأساسية، والفرق ${money(dif)}.`);return o.join(' ')};
+  const rows=[...new Set(L.flatMap(p=>p.sp.map(x=>x[0])))].map(k=>[k,L.map(p=>p.sp.find(x=>x[0]==k)?.[1]||'مو مكتوب')]);rows.push(['الكفالة',L.map(p=>p.w||'مو مكتوبة')],['الحالة',L.map(p=>p.soon?'جاي قريباً':p.used?'مستعمل':'جديد')],['الرقم',L.map(p=>String(p.m||p.id))]);
+  $('#m').innerHTML=`<h1 class="h1">${L.length<2?'وواحد كمان؟':'مين أحسن إلك؟'}</h1><div class="cols n${L.length+(add?1:0)}">${L.map(p=>`<article class="col t${band(p.u)}"><div class="ph">${img(p,' ')}</div><h2><a href="${url(p)}">${lt(p.n)}</a></h2><p class="sm">${lt(sum(p))}</p><p class="sm">${num(p)}</p>${price(p.u)}<div class="do"><button class="tx" data-add="${p.id}">ضيفه للطلب</button><button class="tx" data-un="${p.id}" aria-label="شيل ${p.n} من المقارنة">شيله</button></div></article>`).join('')}${add}</div>
+  ${races.length?`<p class="verd">${say()}</p>${races.map(r=>`<section class="race"><h3>${r.h}</h3>${L.map((p,i)=>`<div class="lane t${band(p.u)}"><span>${lt(nm(p))}</span><i style="--w:${(r.V[i]/r.mx).toFixed(3)}"><b>${r.t(p)}</b>${!r.tie&&r.near(r.V[i])?FACE().replace('class="lg"','class="lg win"').replace('aria-hidden="true"','role="img" aria-label="الأحسن"'):''}</i></div>`).join('')}${r.tie||r.hint?`<p class="hint">${r.tie?'متل بعض. ':''}${r.hint||''}</p>`:''}</section>`).join('')}
+  <section class="tbl"><h2>كل المواصفات</h2><table><thead><tr><td></td>${L.map(p=>`<th scope="col">${lt(nm(p))}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,v])=>`<tr class="${new Set(v).size>1?'df':''}"><th scope="row">${k}</th>${v.map(x=>`<td>${lt(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></section>`:''}`;sync()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-ad]')){const g=grp(by(picks[0])),A=P.filter(p=>grp(p)==g&&!picks.includes(p.id)).sort((a,b)=>Math.abs(a.u-by(picks[0]).u)-Math.abs(b.u-by(picks[0]).u));$('#pick .bd').innerHTML=A.map(p=>`<button class="op t${band(p.u)}" data-pp="${p.id}"><span class="pi">${img(p)}</span><span><b>${lt(p.n)}</b><small>${lt(sum(p))}</small></span><span class="pr">${money(p.u)}</span></button>`).join('');$('#pick').showModal();$('#pick').scrollTop=0}const b=e.target.closest('[data-pp]');if(b){$('#pick').close();pick(b.dataset.pp)}});
+document.addEventListener('picks',draw);document.addEventListener('cur',draw);draw();
+</script><i id="rdy" hidden></i></body></html>
