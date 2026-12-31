@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-power="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>تصميم متجر PixiByte، متجر تجريبي</title>
+<meta name="description" content="متجر PixiByte التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="تصميم متجر PixiByte، متجر تجريبي">
+<meta property="og:description" content="متجر PixiByte التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('pxb-power')=='false')document.documentElement.dataset.power='off'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800;900&family=Handjet:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body data-page="home">
+<script src="data.js"></script>
+<script src="base.js"></script>
+<script src="rig.js"></script>
+<script src="cmp.js"></script>
+<main id="top">
+<section class="room" aria-labelledby="h"><div class="wrap">
+  <div class="say">
+    <h1 id="h"><span>الكهربا بتقطع.</span><span>شغلك لأ.</span></h1>
+    <p>راوترات، UPS، كمبيوترات وقطع. اختار، وابعت طلبك على واتساب.</p>
+    <div class="act">
+      <button class="rocker" id="power" role="switch" aria-checked="true" aria-label="الكهربا"><i></i></button>
+      <div aria-live="polite"><b id="pw1">جرّب، اقطع الكهربا</b><small id="pw2">وشوف شو بيضل شغّال.</small></div>
+    </div>
+    <a class="go" href="#shop">شوف المنتجات والأسعار</a>
+  </div>
+
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 760 560" role="img" aria-label="مكتب فيه كمبيوتر وراوتر موصولين على UPS، وشباك بيطل على المدينة">
+      <defs>
+        <clipPath id="win"><rect x="42" y="70" width="176" height="218"/></clipPath>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D6"/><stop offset="1" stop-color="#FFF4D6" stop-opacity="0"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#8CC8FF" stop-opacity=".55"/><stop offset="1" stop-color="#8CC8FF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="glowg"><stop offset="0" stop-color="#8CC63E" stop-opacity=".5"/><stop offset="1" stop-color="#8CC63E" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- window -->
+      <rect class="f-dev" x="30" y="58" width="200" height="242" rx="4"/>
+      <g clip-path="url(#win)"><rect class="f-sky" x="42" y="70" width="176" height="218"/><path class="f-hill" d="M42 190Q90 128 140 152T218 132V288H42z"/><g id="blds"></g><g class="city" id="city"></g></g>
+      <path class="f-dev" d="M126 70h8v218h-8zM42 172h176v7H42z"/><rect class="f-dev2" x="20" y="298" width="220" height="12" rx="3"/>
+      <!-- lamp -->
+      <path class="f-cone" d="M352 96h76l150 296H202z" fill="url(#cone)"/>
+      <g class="cord"><path class="f-furn" d="M388-500h4v558h-4z"/></g><g class="cap"><path class="f-furn" d="M388 10h4v48h-4zM368 4h44v8h-44z"/></g><path class="f-furn" d="M372 56h36l26 40h-88z"/><ellipse class="f-bulb" cx="390" cy="97" rx="26" ry="6"/>
+      <!-- glows in the dark -->
+      <ellipse class="halo" cx="380" cy="300" rx="270" ry="200" fill="url(#glow)"/>
+      <ellipse class="halo" cx="645" cy="120" rx="130" ry="110" fill="url(#glowg)"/>
+      <ellipse class="halo" cx="272" cy="480" rx="120" ry="100" fill="url(#glowg)"/>
+      <!-- cables -->
+      <path class="cable" d="M82 462C82 560 120 548 160 548S214 530 236 530"/>
+      <path class="cable" d="M308 528C380 528 380 452 440 452S588 460 588 392"/>
+      <path class="cable" d="M308 542C480 548 706 560 706 440V158"/>
+      <path class="flow grid" d="M82 462C82 560 120 548 160 548S214 530 236 530"/>
+      <path class="flow" d="M308 528C380 528 380 452 440 452S588 460 588 392"/>
+      <path class="flow" d="M308 542C480 548 706 560 706 440V158"/>
+      <!-- socket -->
+      <rect class="f-dev" x="60" y="420" width="44" height="54" rx="7"/><circle class="f-dev3" cx="82" cy="447" r="14"/><rect class="f-blk" x="73" y="440" width="18" height="22" rx="4"/><circle class="led-grid" cx="95" cy="428" r="3"/>
+      <!-- shelf + router -->
+      <rect class="f-furn" x="556" y="150" width="184" height="9" rx="2"/>
+      <use href="#router" x="586" y="49" width="118" height="101"/>
+      <g class="waves"><path d="M631 40q14-12 28 0"/><path d="M619 26q26-22 52 0"/><path d="M607 12q38-32 76 0"/></g>
+      <!-- desk -->
+      <path class="f-furn" d="M176 404h10v156h-10zM634 404h10v156h-10z"/><rect class="f-furn" x="150" y="392" width="520" height="14" rx="3"/>
+      <!-- monitor -->
+      <path class="f-blk2" d="M368 348h24v40h-24z"/><rect class="f-blk2" x="330" y="384" width="100" height="8" rx="2"/>
+      <rect class="f-blk" x="246" y="196" width="268" height="160" rx="9"/><rect class="f-screen" x="255" y="205" width="250" height="140" rx="3"/>
+      <circle class="led" cx="334" cy="250" r="9"/><circle class="led" cx="426" cy="250" r="9"/><path d="M334 241Q380 196 426 241" fill="none" stroke="#5D5F65" stroke-width="4" stroke-linecap="round"/>
+      <text class="scr" id="scr" x="380" y="312">كل شي شغّال</text>
+      <path class="f-dev" d="M186 384h118l8 8H178z"/><path class="f-dev3" d="M192 386h106l2 2H190z"/>
+      <use href="#tower" x="516" y="258" width="156" height="134"/>
+      <path class="f-dev" d="M462 364h26v22q0 6-6 6h-14q-6 0-6-6z"/><path d="M488 369q11 0 11 8t-11 8" fill="none" stroke="var(--dev)" stroke-width="4"/>
+      <!-- ups -->
+      <rect class="f-blk" x="232" y="432" width="80" height="128" rx="8"/><rect class="lcdbg" x="242" y="444" width="60" height="38" rx="4"/><text class="lcd" id="lcd" x="272" y="473">100%</text>
+      <circle class="f-glass" cx="272" cy="500" r="9"/><circle class="led" cx="272" cy="500" r="4"/><path class="f-blk2" d="M246 520h52v5h-52zM246 531h52v5h-52zM246 542h52v5h-52z"/>
+    </svg>
+    <button class="dot" style="left:93%;top:22.5%" data-spot="597" aria-expanded="false" aria-label="الراوتر: شوف السعر"></button>
+    <button class="dot" style="left:86%;top:48%" data-spot="640" aria-expanded="false" aria-label="الكمبيوتر: شوف السعر"></button>
+    <button class="dot" style="left:41.6%;top:77.5%" data-spot="8" aria-expanded="false" aria-label="الـUPS: شوف السعر"></button>
+    <div class="tag" id="tag" hidden></div>
+  </div>
+</div></section>
+
+<section class="cats wrap" id="cats" aria-label="الأقسام"><div class="rail" id="rail"></div></section>
+
+<section class="shop wrap" id="shop" aria-labelledby="sh">
+  <div class="head"><div><h2 id="sh">جاهزين على الرف</h2><p class="lede">الضو الأخضر يعني القطعة متوفرة اليوم.</p></div><a class="reset" href="category.html">شوف كل المنتجات</a></div>
+  <div class="grid all" id="grid"></div>
+</section>
+
+<section class="hbuild end" id="build" aria-labelledby="bh"><div class="wrap">
+  <div class="wallb" id="hrig" aria-hidden="true"></div>
+  <div class="htext"><h2 id="bh">جمّع كمبيوترك، وشوفه عم يركب</h2><p class="lede">كل قطعة بتركب بالعلبة بقياسها الحقيقي. ويلي ما بيركب، منقلّك ليش قبل ما تدفع.</p>
+    <div class="sets" id="hsets" role="group" aria-label="شكل الجهاز"></div>
+    <div class="cta"><a class="wa" id="hgo" href="build.html">جمّع كمبيوترك</a></div></div>
+</div></section>
+
+<section class="hcmp wrap" id="compare" aria-labelledby="ch">
+  <div class="htext"><h2 id="ch">محتار بين تنين؟</h2><p class="says" id="hsay" aria-live="polite"></p><div class="kinds" id="hk" role="group" aria-label="شو منقارن"></div><div class="cta"><a class="wa" id="hc" href="compare.html">شوف المقارنة كاملة</a></div></div>
+  <div class="hduel" id="hduel"></div>
+</section>
+
+<section class="need" aria-labelledby="nh"><div class="wrap">
+  <div><h2 id="nh">قلّنا شو المشكلة</h2><p class="lede">مو ضروري تعرف اسم القطعة. اختار وضعك ومنقلّك شو بيلزمك.</p></div>
+  <ul id="needs"></ul>
+</div></section>
+
+<section class="order end" id="order" aria-labelledby="oh"><div class="wrap">
+  <div class="tellit"><h2 id="oh">طلبك <span>رسالة واتساب</span></h2><p class="lede">كل ما ضفت منتج، منكتبه بالرسالة. بتبعتها، ومنأكّدلك السعر وموعد الاستلام. بدون حساب ولا كلمة سر.</p></div>
+  <div class="hold"><div class="phone" id="phone" data-step="4">
+    <div class="ph-top"><span class="ava" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 40 20"><path d="M7 15Q20-7 33 15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span><div><b class="ltr">PixiByte</b><small id="phs">متصل الآن</small></div></div>
+    <div class="ph-body" id="phb" tabindex="0" role="group" aria-label="شكل رسالة الطلب"><span class="chip" id="chip"></span><div class="msg me"><div id="msg" aria-live="polite"></div><svg class="tick" viewBox="0 0 26 14" aria-hidden="true"><path d="M2 8l4 4L14 3"/><path d="M11 11l1 1 9-9"/></svg></div><div class="msg them dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="msg them" id="rep"></div></div>
+    <div class="ph-in" aria-hidden="true"><span id="phi"></span><i><svg width="22" height="22" viewBox="0 0 24 24"><path d="M21 4L3 11l7 2.4L21 4zM21 4l-7.500 16-3.500-6.600z" fill="currentColor"/></svg></i></div>
+  </div></div>
+  <div class="cta"><a class="wa" id="fin" href="checkout.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/></svg><span></span></a><button class="call" data-demo="call">اتصل <span class="ltr">0991146677</span></button></div>
+</div></section>
+
+<section class="agency end" id="agency" aria-label="الماركات"><div class="wrap"><p>ماركتين بيضلوا شغّالين</p><ul>
+  <li><div><b>TECHNOLINE</b><span>حلول الطاقة والـUPS</span></div>
+    <svg class="plate" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="20" fill="#E3E8EC"/><circle cx="60" cy="60" r="41" fill="#C6CED5"/><circle cx="60" cy="60" r="35" fill="#AAB4BD"/><path d="M55 25h10v9H55zM55 86h10v9H55z" fill="#D9A94A"/><circle cx="44" cy="60" r="6.500" fill="#1F2127"/><circle cx="76" cy="60" r="6.500" fill="#1F2127"/><circle class="pl" cx="102" cy="18" r="5"/></svg></li>
+  <li><div><b>PLANET</b><span>أنظمة الشبكات</span></div>
+    <svg class="plate" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="20" fill="#E3E8EC"/><g fill="#33363E"><path d="M18 46h38v30H46v8H28v-8H18zM64 46h38v30H92v8H74v-8H64z"/></g><path d="M24 46h2v9h-2zM30 46h2v9h-2zM36 46h2v9h-2zM42 46h2v9h-2zM48 46h2v9h-2zM70 46h2v9h-2zM76 46h2v9h-2zM82 46h2v9h-2zM88 46h2v9h-2zM94 46h2v9h-2z" fill="#D9A94A"/><circle class="pl" cx="24" cy="34" r="4.500"/><circle class="pl b" cx="70" cy="34" r="4.500"/></svg></li>
+</ul></div></section>
+</main>
+<script>foot()</script>
+<script src="motion.js"></script>
+<script>
+const HOME=[[631,' big'],[597],[8],[615],[645],[687,' wide'],[440],[391],[649],[669],[685],[640]];
+const N=[
+ ['الكهربا عم تقطع',[[8,'بيعطيك وقت تحفظ شغلك وتكمّل'],[615,'النت بيضل شغّال وحده']]],
+ ['النت ما بيوصل لكل البيت',[[597,'راوتر أقوى بدل القديم'],[598,'قطعة إضافية للطابق التاني']]],
+ ['الكمبيوتر صار بطيء',[[645,'أكبر فرق بأقل تعب'],[390,'إذا بتفتح برامج كتير سوا']]],
+ ['عم جهّز مكتب جديد',[[636,'بيوصل كل الأجهزة سوا'],[649,'طابعة وحدة لكل المكتب']]]];
+function needs(){
+  const o=$('.q.open')?.dataset.i??0;
+  $('#needs').innerHTML=N.map(([q,l],i)=>`<li class="q${i==o?' open':''}" data-i="${i}"><button aria-expanded="${i==o}" aria-controls="a${i}">${q}<i></i></button><div class="a" id="a${i}"><div><ul>${l.map(([id,w])=>`<li><a href="${url(by(id))}" tabindex="-1" aria-hidden="true">${pic(by(id))}</a><div><h3><a href="${url(by(id))}">${by(id).n}</a></h3><p>${w}</p></div><div class="buy">${price(by(id).u)}${ctl(id)}</div></li>`).join('')}</ul></div></div></li>`).join('');
+}
+/* المحادثة: إذا الطلب فاضي منعرض مثال، وأول ما يضيف شي بتصير رسالته هو */
+const DEMO=new Map([[597,1],[615,1]]), phone=$('#phone'); let steps=[];
+const step=n=>{phone.dataset.step=n;$('#phs').textContent=n==3?'عم يكتب…':'متصل الآن';const b=$('#phb');b.scrollTop=b.scrollHeight};
+const later=l=>{steps.forEach(clearTimeout);steps=l.map(([ms,f])=>setTimeout(f,ms))};
+const answer=()=>later([[650,()=>step(2)],[1300,()=>step(3)],[2700,()=>step(4)]]);
+const order=()=>{
+  const c=cart.size?cart:DEMO,n=total(c).n; $('#msg').innerHTML=orderHTML(c);
+  $('#chip').textContent=cart.size?'طلبك هلق':'مثال على طلب';
+  $('#rep').textContent=`أهلين! ${n>1?'كلهم متوفرين. بتحب تستلمهم من المحل ولا نوصّلهم؟':'متوفر. بتحب تستلم من المحل ولا نوصّلك؟'}`;
+  $('#fin span').textContent=cart.size?'كمّل الطلب':'اختار منتجاتك'; $('#fin').href=cart.size?'checkout.html':'#shop'; $('#fin svg').style.display=cart.size?'':'none';
+  $('#phb').scrollTop=9e4;
+};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function chat(){ /* أول مرة بيوصل لهون: بتنكتب، بتنبعت، وبيجي الرد */
+  const t='مرحبا، بدي اطلب…',i=$('#phi'),l=[...t].map((_,k)=>[250+k*55,()=>i.textContent=t.slice(0,k+1)]),e=250+t.length*55+350;
+  later([...l,[e,()=>{i.textContent='';step(1)}],[e+1000,()=>step(2)],[e+1700,()=>step(3)],[e+3100,()=>step(4)]]);
+}
+if(!calm&&'IntersectionObserver'in window){step(0);const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){o.disconnect();chat()}},{threshold:.3});o.observe(phone)}
+const closeTag=()=>{$('#tag').hidden=true;$$('.dot').forEach(d=>d.setAttribute('aria-expanded',false))};
+function tag(btn){
+  const el=$('#tag'), id=+btn.dataset.spot, was=btn.getAttribute('aria-expanded')=='true'; closeTag(); if(was)return;
+  btn.setAttribute('aria-expanded',true); el.dataset.id=id;
+  el.innerHTML=`<h3><a href="${url(by(id))}">${by(id).n}</a></h3><div class="row">${price(by(id).u)}${ctl(id)}</div>`; el.hidden=false;
+  const s=$('#scene'), x=btn.offsetLeft+22, y=btn.offsetTop, w=el.offsetWidth;
+  el.style.left=Math.max(0,Math.min(s.clientWidth-w,x-w/2))+'px'; const top=y-el.offsetHeight-2; el.style.top=(top<0?y+50:top)+'px';
+}
+hooks.paint.push(()=>{$('#grid').innerHTML=HOME.map(([id,x])=>card(by(id),x)).join('');needs();order();const g=$('#tag');if(!g.hidden){const b=$(`.dot[data-spot="${g.dataset.id}"]`);b.setAttribute('aria-expanded',false);tag(b)}});
+hooks.cart.push(()=>{const was=+phone.dataset.step;order();if(!calm&&was){step(1);answer()}});
+/* the power cut */
+let tick,said=false;
+hooks.power.push(()=>{
+  const on=root.dataset.power=='on';
+  $('#pw1').textContent=on?(said?'رجعت الكهربا':'جرّب، اقطع الكهربا'):'الكهربا مقطوعة'; $('#pw2').textContent=on?(said?'والـUPS رجع يشحن لحاله.':'وشوف شو بيضل شغّال.'):'بس الراوتر والكمبيوتر شغّالين من الـUPS.'; said=true;
+  $('#scr').textContent=on?'كل شي شغّال':'لساتني شغّال';
+  clearInterval(tick); const l=$('#lcd'); let m=48; l.textContent=on?'100%':m+' د';
+  if(!on)tick=setInterval(()=>{m=m>31?m-1:48;l.textContent=m+' د'},2200);
+});
+/* the city outside the window */
+(()=>{let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;let b='',w='';
+ [[42,196,34],[72,170,30],[98,206,36],[136,182,30],[162,212,28],[186,176,34]].forEach(([x,y,k],i)=>{b+=`<path class="${i%2?'f-bld':'f-bld2'}" d="M${x} ${y}h${k}v110h-${k}z"/><path class="f-bld2" d="M${x+6} ${y-9}h9v9h-9z"/>`;
+  for(let yy=y+9;yy<284;yy+=13)for(let xx=x+5;xx<x+k-5;xx+=9)if(R()>.42)w+=`<rect x="${xx}" y="${yy}" width="5" height="7" style="transition-delay:${(i*70+R()*160)|0}ms"/>`});
+ for(let i=0;i<26;i++)w+=`<rect x="${46+R()*168}" y="${160+R()*24}" width="2" height="2" style="transition-delay:${(R()*500)|0}ms"/>`;
+ $('#blds').innerHTML=b;$('#city').innerHTML=w})();
+$('#rail').innerHTML=CATS.map(c=>`<a href="category.html?c=${c.k}">${art(c.a)}<span>${c.n}</span></a>`).join('');
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.dot'); if(s)return tag(s);
+  if(!e.target.closest('#tag,[data-cur]')&&!e.target.closest('[data-ctl]')&&document.contains(e.target))closeTag();
+  const b=e.target.closest('.q>button'); if(!b)return;
+  const q=b.parentElement,o=q.classList.contains('open');$$('.q').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded',false)});if(!o){q.classList.add('open');b.setAttribute('aria-expanded',true)}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closeTag()});
+/* العلبة: القطع بتنزل وحدة وحدة أول ما توصل لعندها، وبعدها بيشتغل الجهاز */
+let hs=SETS[1], ht, seen=calm||!('IntersectionObserver'in window);
+function hrig(live){
+  const W=$('#hrig'),O=['board','cpu','ram','ssd','cool','gpu','psu']; clearTimeout(ht); W.innerHTML=rigHTML(hs.b); const r=W.firstElementChild;
+  if(live&&!calm){r.classList.add('fresh');r.querySelectorAll('.pt').forEach(e=>e.style.setProperty('--i',O.indexOf(e.dataset.k)));ht=setTimeout(()=>{r.classList.remove('fresh');r.classList.add('on','first')},1900)}else if(seen)r.classList.add('on');
+  $('#hsets').innerHTML=SETS.map(s=>`<button data-hs="${s.k}" aria-pressed="${s==hs}"><b>${s.n}</b><span>${cost(s.b).main}</span></button>`).join(''); $('#hgo').href='build.html?set='+hs.k;
+}
+if(!seen){const o=new IntersectionObserver(([x])=>{if(x.isIntersecting){o.disconnect();seen=true;hrig(true)}},{threshold:.45});o.observe($('#hrig'))}
+let hd=0;
+function duel(){
+  const L=DUELS[hd].map(by),R=numbers(L).filter(r=>!r.same); $('#hsay').innerHTML=verdictC(L); $('#hc').href='compare.html?ids='+DUELS[hd];
+  $('#hk').innerHTML=DUELS.slice(0,3).map((d,i)=>`<button data-hd="${i}" aria-pressed="${i==hd}">${KIND(by(d[0]))}</button>`).join('');
+  $('#hduel').innerHTML=`<div class="crow" style="--n:2">${L.map(p=>`<div class="cfig">${pic(p)}</div>`).join('')}</div><div class="cplank"></div><div class="crow chead" style="--n:2">${L.map(p=>`<div><h3><a href="${url(p)}">${p.n}</a></h3>${price(p.u)}</div>`).join('')}</div>${R.map(r=>`<div class="crow cline" style="--n:2"><span>${r.n}</span>${r.v.map((v,i)=>`<div>${v==null?'<span class="na">مو مكتوب</span>':`<div class="num2${r.best==i?' best':''}"><bdi>${r.show(v)}</bdi></div><div class="cbar"><i style="width:${v/r.max*100}%"></i></div>`}</div>`).join('')}</div>`).join('')}`;
+}
+hooks.paint.push(()=>{hrig();duel()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.hs){hs=SETS.find(s=>s.k==t.dataset.hs);seen=true;hrig(true);$(`[data-hs="${hs.k}"]`).focus({preventScroll:true})}else if(t.dataset.hd){hd=+t.dataset.hd;duel();$(`[data-hd="${hd}"]`).focus({preventScroll:true})}});
+paint(); power(root.dataset.power=='on'); requestAnimationFrame(()=>root.classList.add('ready'));
+</script>
+</body></html>

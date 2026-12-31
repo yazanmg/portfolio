@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-power="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>قارن بين المنتجات، PixiByte، متجر تجريبي</title>
+<meta name="description" content="متجر PixiByte التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="قارن بين المنتجات، PixiByte، متجر تجريبي">
+<meta property="og:description" content="متجر PixiByte التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script>try{if(localStorage.getItem('pxb-power')=='false')document.documentElement.dataset.power='off'}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zain:wght@400;700;800;900&family=Handjet:wght@500&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body data-page="cmp">
+<script src="data.js"></script>
+<script src="base.js"></script>
+<script src="cmp.js"></script>
+<main id="top"><div class="cwall"><div class="wrap"><nav aria-label="مكانك بالموقع"><ol class="crumb"><li><a href="index.html">الرئيسية</a></li><li aria-current="page">المقارنة</li></ol></nav><h1>أي واحد أحسن إلك؟</h1><p class="says" id="says" aria-live="polite"></p><div id="figs"></div></div></div>
+<div id="body"></div></main>
+<script>foot()</script>
+<script src="motion.js"></script>
+<script>
+const Q=new URLSearchParams(location.search), X=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+if(Q.has('ids')){const l=[...new Set(Q.get('ids').split(',').map(Number))].filter(by);cmp=l.filter(i=>KIND(by(i))==KIND(by(l[0]))).slice(0,4);saveC()}
+const KINDS=[...new Set(P.map(KIND))].filter(k=>P.filter(p=>KIND(p)==k).length>1);
+const short=p=>p.m||p.n;
+function render(){
+  const L=cmp.map(by), n=L.length; try{history.replaceState(null,'',n?'?ids='+cmp.join(','):location.pathname)}catch{}
+  document.title=(n>1?L.map(short).join(' ضد '):'قارن بين المنتجات')+'، PixiByte، متجر تجريبي';
+  $('#says').innerHTML=n>1?verdictC(L):n?'اختار منتج تاني، ومنقلّك الفرق بكلام بسيط.':'حط منتجين جنب بعض، ومنقلّك الفرق بكلام بسيط.';
+  if(!n){$('#figs').innerHTML='<div style="height:clamp(22px,3vw,44px)"></div><div class="cplank" style="margin-inline:calc(var(--pad)*-1);width:auto"></div>';
+    $('#body').innerHTML=`<section class="wrap cready"><h2>مقارنات جاهزة</h2><div class="duels">${DUELS.map(([a,b])=>`<button data-duel="${a},${b}">${pic(by(a))}<i>ولا</i>${pic(by(b))}<span class="ln"></span><b>${by(a).n}</b><span></span><b>${by(b).n}</b></button>`).join('')}</div><h2 style="margin-top:48px">أو اختار شو بدك تقارن</h2><div class="kinds">${KINDS.map(k=>`<button data-kind="${k}">${k}</button>`).join('')}</div></section>`;return}
+  const R=numbers(L),c=cheapest(L),N=Math.max(2,n),kind=KIND(L[0]),lab=t=>`<span class="lb0">${t||''}</span>`, more=P.filter(p=>KIND(p)==kind&&!cmp.includes(p.id)).length;
+  $('#figs').innerHTML=`<div class="cs" id="cs1" style="--n:${N}"><div class="crow">${lab()}${L.map(p=>`<div class="cfig"><button class="rm" data-out="${p.id}" aria-label="شيل ${p.n} من المقارنة">${X}</button>${pic(p)}</div>`).join('')}${n<2?'<div class="cfig"><button class="slotb" data-more><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>اختار منتج تاني</button></div>':''}</div><div class="cplank"></div></div>`;
+  const S=L.map(lines), keys=[...new Set(S.flatMap(Object.keys))], rows=keys.map(k=>[k,S.map(o=>o[k]||'')]), same=n>1?rows.filter(r=>r[1].every(x=>x&&x==r[1][0])):[], diff=rows.filter(r=>!same.includes(r));
+  const na='<span class="na">مو مكتوب</span>', sameN=n>1?R.filter(r=>r.same):[];
+  $('#body').innerHTML=`<div class="wrap"><div class="cbart" id="cbart" style="--n:${N}" aria-hidden="true"><div class="crow">${lab()}${L.map(p=>`<div><bdi dir="${p.m?'ltr':'rtl'}">${short(p)}</bdi></div>`).join('')}</div></div>
+  <div class="cs" id="cs2" style="--n:${N}"><div class="crow chead">${lab()}${L.map((p,i)=>{const w=n>1?winsOf(L,i,R):[];return `<div>${led(p)}<h2><a href="${url(p)}">${p.n}</a></h2>${mod(p)}${price(p.u)}${ctl(p.id)}${w.length?`<ul class="wins">${w.map(x=>`<li class="lamp">${x}</li>`).join('')}</ul>`:''}</div>`}).join('')}</div>
+  <div class="crow cline"><span>باختصار</span>${L.map(p=>`<div style="font-weight:400">${p.s}</div>`).join('')}</div>
+  ${R.filter(r=>!sameN.includes(r)).map(r=>`<div class="crow cline"><span>${r.n}</span>${r.v.map((v,i)=>`<div>${v==null?na:`<div class="num2${r.best==i?' best':''}"><bdi>${r.show(v)}</bdi></div><div class="cbar"><i style="width:${v/r.max*100}%"></i></div>`}</div>`).join('')}</div>`).join('')}
+  ${diff.map(([k,v])=>`<div class="crow cline"><span>${k}</span>${v.map(x=>`<div>${x?lat(x):na}</div>`).join('')}</div>`).join('')}</div>
+  ${same.length||sameN.length?`<section class="csame"><h2>${n>2?'متل بعض بكلهم':'متل بعض بالتنين'}</h2><dl>${[...sameN.map(r=>[r.n,`<bdi>${r.show(r.v[0])}</bdi>`]),...same.map(r=>[r[0],lat(r[1][0])])].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`:'<div style="height:30px"></div>'}
+  <div class="cadd">${n<4&&more?`<button class="reset" data-more>${n<2?'اختار منتج تاني':'ضيف منتج للمقارنة'}</button>`:''}<button class="reset" data-new>مقارنة جديدة</button></div></div>`;
+  const a=$('#cs1'),b=$('#cs2'),t=$('#cbart');let lock;const sync=(x,y)=>x.addEventListener('scroll',()=>{if(lock&&lock!=x)return;lock=x;y.scrollLeft=t.scrollLeft=x.scrollLeft;clearTimeout(x.t);x.t=setTimeout(()=>lock=null,90)},{passive:true});sync(a,b);sync(b,a); stick();
+}
+const stick=()=>{const h=$('.chead'),t=$('#cbart');if(h)t.classList.toggle('on',cmp.length>1&&h.getBoundingClientRect().bottom<($('header').offsetHeight+60)&&$('#cs2').getBoundingClientRect().bottom>220)};
+addEventListener('scroll',stick,{passive:true}); addEventListener('resize',stick);
+function pickC(k){const l=P.filter(p=>KIND(p)==k&&!cmp.includes(p.id)).sort((a,z)=>z.ok-a.ok||a.u-z.u);
+  sheet('اختار من '+k,l.map(p=>`<button class="opt" data-take="${p.id}"><span class="im">${pic(p)}</span><span><b>${p.n}</b>${mod(p)}<span class="fx">${p.s}</span></span>${price(p.u)}${p.ok?'':'<span class="lamp off">مو متوفر هلق</span>'}</button>`).join(''))}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.duel){cmp=d.duel.split(',').map(Number);saveC();render();scrollTo(0,0)}
+  else if(d.kind)pickC(d.kind);
+  else if('more'in d)pickC(KIND(by(cmp[0])));
+  else if(d.take){$('#sheet').close();cmp=[...cmp,+d.take].slice(0,4);saveC();render();if(cmp.length==1)$('[data-more]')?.focus({preventScroll:true});scrollTo({top:0,behavior:'smooth'})}
+  else if(d.out){cmp=cmp.filter(x=>x!=d.out);saveC();render();$('[data-out],[data-kind]')?.focus({preventScroll:true})}
+  else if('new'in d){cmp=[];saveC();render();scrollTo(0,0)}
+});
+hooks.paint.push(render); paint(); power(root.dataset.power=='on');
+</script>
+</body></html>

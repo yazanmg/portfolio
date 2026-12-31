@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>متجر الكومبيوترات، Diamond Plus، متجر تجريبي</title>
+<meta name="description" content="متجر Diamond Plus التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="متجر الكومبيوترات، Diamond Plus، متجر تجريبي">
+<meta property="og:description" content="متجر Diamond Plus التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<script>try{if(JSON.parse(localStorage.getItem('dmp-night')))document.documentElement.setAttribute('data-night','')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="home.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body data-page="home">
+<div id="hd"></div>
+<main>
+<section class="eq" aria-labelledby="h1"><svg class="er0" aria-hidden="true"></svg>
+<div class="eh"><h1 id="h1" data-en="Add piece by piece,<br>watch the total.">زيد قطعة قطعة،<br>والمجموع قدامك.</h1><div class="pre" role="group" aria-label="مجموعات جاهزة" data-en-label="Ready-made sets" id="pre"></div></div>
+<div class="terms" id="terms"></div>
+<div class="res"><p class="rs"><span class="re" id="req"></span><b class="n" id="tot"></b></p><p class="rn" id="rn"></p><button class="b" id="put"></button></div>
+</section>
+
+<section aria-labelledby="h2"><h2 id="h2" data-en="What would you like to add?">شو بدك تزيد؟</h2><div class="sl" id="sl"></div></section>
+
+<section class="see off" aria-labelledby="h3"><h2 id="h3" data-en="And here, a minus.">وهون في ناقص.</h2><p class="lead" data-en="The shop’s current offers, with the difference worked out.">عروض المحل الحالية، والفرق محسوب.</p><ol class="ofs" id="ofs"></ol><a class="b g" href="category.html?k=off" data-en="All offers">كل العروض</a></section>
+
+<section aria-labelledby="h4"><h2 id="h4" data-en="Which ASUS family suits you?">أنو عيلة ASUS بتناسبك؟</h2><div class="fam"><div class="fl" role="tablist" id="fl"></div><div class="fp" id="fp" role="tabpanel"></div></div></section>
+
+<section class="see long" aria-labelledby="h5"><div class="lt"><h2 id="h5" data-en="A longer sum: your own PC.">جمع أطول: كمبيوتر على ذوقك.</h2><p class="lead" data-en="Choose the parts one by one. With each part we check that it fits the rest, before you pay.">اختار القطع وحدة وحدة. ومع كل قطعة منتأكد إنها بتركب مع الباقي، قبل ما تدفع.</p><a class="b" href="build.html" data-en="Start adding">ابدأ الجمع</a></div><div class="lc"><ol id="lc"></ol><div class="tt"><span id="leq"></span><b class="n" id="lt"></b></div></div></section>
+
+<section aria-labelledby="h6"><h2 id="h6" data-en="Small additions">وزيادات صغيرة</h2><p class="lead" data-en="Promate chargers, cables and everyday accessories.">شواحن ووصلات واكسسوارات من Promate.</p><div class="rail" id="rail"></div></section>
+
+<section class="see vs" aria-labelledby="h7"><h2 id="h7" data-en="Torn between two? Subtract them.">محتار بين اتنين؟ اطرحهن.</h2><div class="vw" id="vw"></div></section>
+
+<section class="see bnd" aria-labelledby="h9"><h2 id="h9" data-en="The names behind it">أسماء منشتغل معها</h2><p class="bnl" id="bnl" dir="ltr"></p></section>
+
+<section class="see bra" id="br" aria-labelledby="h8"><h2 id="h8"><span data-en="Damascus">دمشق</span> <i id="bp"></i> <span data-en="Aleppo">حلب</span></h2><p class="lead" data-en="Two showrooms, one number.">صالتين مفرق، ورقم واحد.</p><div class="bw" id="bw"></div></section>
+
+<dialog id="pickr" class="wide" aria-label="اختار قطعة" data-en-label="Choose a product"><div class="dh"><h2 id="pt"></h2><button class="ib" data-close id="px"></button></div><div class="pk" id="pk"></div><div class="pg2" id="pgr"></div></dialog>
+</main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="site.js"></script><script src="core.js"></script><script src="logo.js"></script><script src="ui.js"></script>
+<script>
+/* المعادلة: كل قطعة حد، والزائد بيشيلها */
+const SETS=[['للدراسة','Study',[1608,950,'bag']],['للألعاب','Gaming',[1696,1158,1330]],['للتصميم','Design',['1360|1578|1447',1684,1674]],['للمكتب','Office',[1525,'964|1435',1366]]].map(([a,e,l])=>[a,e,l.flatMap(x=>{const p=typeof x=='number'?by(x):x.split('|').map(i=>by(i)).find(Boolean)||P.find(p=>p.k==x&&p.u);return p?[p.id]:[]})]);
+let E=mem.get('eq',null)?.filter(by);if(!E?.length)E=[...SETS[1][2]];let at=null;
+const small=matchMedia('(max-width:760px)');
+function eq(first){mem.set('eq',E);const ps=E.map(by);$('#terms').innerHTML=ps.map((p,i)=>`<article class="tm" data-item style="--i:${i}">${i?`<button class="op" data-out="${i}" aria-label="${T('شيل ','Remove ')+esc(nm(p))}">${PLUS}</button>`:''}<a class="tp" href="${url(p)}" tabindex="-1" aria-hidden="true">${img(p,'fetchpriority="high"')}</a><div class="ti"><p class="ty">${ty(p)}</p><h3><a href="${url(p)}"><bdi>${esc(nm(p).replace(/^ASUS /,''))}</bdi></a></h3><p class="pr">${cost(p)}</p><button class="sw" data-swap="${i}">${ic('swap')}${T('بدّلها','Swap')}</button></div></article>`).join('')+(E.length<5?`<div class="tm nw"><button class="op" data-more aria-label="${T('زيد قطعة','Add a piece')}">${PLUS}</button><button class="tp" data-more><span>${E.length?T('شو كمان؟','What else?'):T('شو أول شي؟','What’s first?')}</span></button></div>`:'');
+  const u=ps.reduce((a,p)=>a+(p.u||0),0),l=ps.reduce((a,p)=>a+pl(p),0),k=ps.filter(p=>p.u==null).length;odoM($('#tot'),u,l);$('#rn').innerHTML=E.length?`${cnt(E.length)}${T('، ',', ')}${other(u,l)}${k?T('، ',', ')+askN(k):''}${E.length>1?`<br>${T('اكبس على أي زائد لتشيل القطعة اللي بعده.','Tap any plus to remove the piece after it.')}`:''}`:T('زيد أول قطعة ومنبلّش الحساب.','Add the first piece to begin.');
+  const all=E.length&&E.every(i=>cart.has(i));$('#put').hidden=!E.length;$('#put').textContent=all?T('صارت بمجموعك، شوفه','In your sum, view it'):T('حطّها بمجموعي','Add to my sum');$('#put').setAttribute('aria-pressed',!!all);
+  $$('#pre button').forEach((b,i)=>b.setAttribute('aria-pressed',SETS[i][2].join()==E.join()));if(!first)$('#terms').classList.add('q')}
+$('#pre').innerHTML=SETS.map((s,i)=>`<button class="tb" data-set="${i}">${T(s[0],s[1])}</button>`).join('');$('#req').innerHTML=EQ;$('#px').innerHTML=ic('x');$('#px').setAttribute('aria-label',T('سكّر','Close'));
+/* الاختيار: الفرق عن القطعة الحالية هو اللي بيهمّك */
+function pickK(k){const c=at==null?null:by(E[at]);$('#pk').innerHTML=at==null?SITE.kinds.filter(x=>P.some(p=>p.k==x.k)).map(x=>`<button class="tb" data-k="${x.k}" aria-pressed="${x.k==k}">${T(x.n,x.e)}</button>`).join(''):'';$('#pt').textContent=c?T('شو بدك بدالها؟','Swap it for?'):T('شو بدك تزيد؟','What to add?');
+  const d=p=>p.u==null?`<b>${cost(p)}</b>`:!c||c.u==null?`<b>+ ${cost(p)}</b>`:p.u==c.u?`<b>${T('نفس السعر','Same price')}</b>`:`<b class="${p.u<c.u?'dn':''}">${p.u>c.u?'+':'−'} ${money(Math.abs(p.u-c.u),Math.abs(pl(p)-pl(c)))}</b>`;
+  $('#pgr').innerHTML=P.filter(p=>p.k==k&&!E.includes(p.id)).sort((a,b)=>(a.u??1e9)-(b.u??1e9)).map(p=>`<button class="pc2" data-put="${p.id}">${img(p)}<span><bdi>${esc(nm(p))}</bdi></span>${d(p)}</button>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-set],[data-out],[data-swap],[data-more],[data-k],[data-put],[data-fam],#put');if(!t)return;const d=t.dataset;
+  if(d.set){E=[...SETS[d.set][2]];eq()}else if(d.out){const a=t.closest('.tm'),go=()=>{E.splice(+d.out,1);eq();$('#terms [data-more],#terms .op')?.focus({preventScroll:true})};if(calm)go();else{a.classList.add('bye');setTimeout(go,300)}}
+  else if(d.swap){at=+d.swap;pickK(by(E[at]).k);$('#pickr').showModal()}else if('more' in d){at=null;pickK(['mon','mouse','head','bag','kb'].find(k=>P.some(p=>p.k==k)&&!E.some(i=>by(i).k==k))||'nb');$('#pickr').showModal()}
+  else if(d.k)pickK(d.k);else if(d.put){const p=by(d.put).id;at==null?E.push(p):E[at]=p;$('#pickr').close();eq()}
+  else if(t.id=='put'){if(E.every(i=>cart.has(i)))return $('#cart').showModal();$$('#terms .tm:not(.nw)').forEach((a,i)=>setTimeout(()=>{const b=$$('[data-cart]').find(x=>x.offsetWidth);if(!calm&&b)flyR($('img',a),b)},i*140));E.forEach(i=>cart.has(i)||cart.set(i,1));mem.set('cart',[...cart]);say('cart');sync();eq()}
+  else if(d.fam)fam(+d.fam)});
+$('#cart').addEventListener('close',()=>eq());document.addEventListener('cur',()=>{eq();fill()});
+/* شرائح الأقسام */
+const SL=[['nb',1699],['mon',1684],['pc',1525],['gpu',1332],['case',1564],['kb',1434],['net',1511]].map(([k,i])=>[k,by(i)||P.find(p=>p.k==k)]).filter(x=>x[1]);
+$('#sl').innerHTML=SL.map(([k,p])=>`<a href="category.html?k=${k}"><span class="si">${img(p)}</span><b>${kn(k)}</b><small>${cnt(P.filter(x=>x.k==k).length)}</small></a>`).join('')+`<button data-open="menu"><span class="si">${PLUS}</span><b>${T('كل الأقسام','All sections')}</b><small>${cnt(P.length)}</small></button>`;
+/* عيلات ASUS */
+const fam=i=>{$$('#fl button').forEach((b,j)=>b.setAttribute('aria-selected',i==j));$('#fp').innerHTML=P.filter(p=>p.li==LINES[i][0]).sort((a,b)=>!!a.no-!!b.no||(['nb','mon','gpu'].includes(b.k)-['nb','mon','gpu'].includes(a.k))).filter((p,j,a)=>a.findIndex(q=>q.k==p.k)==j||a.length<6).slice(0,3).map(p=>tile(p)).join('')+`<a class="b g" href="category.html?k=all&l=${LINES[i][0]}">${T('كل منتجات','All')} <bdi>${LINES[i][1]}</bdi></a>`;sync()};
+const LL=LINES.map((l,i)=>[l,i]).filter(([l])=>P.some(p=>p.li==l[0]));$('#fl').innerHTML=LINES.map((l,i)=>P.some(p=>p.li==l[0])?`<button role="tab" data-fam="${i}"><b>${l[1]}</b><span>${T(l[2],l[3])}</span></button>`:'<button hidden></button>').join('');
+/* كل شي فيه أسعار بينعاد كتابته لما تتبدّل العملة */
+const off=P.filter(p=>p.o).sort((a,b)=>cut(b)-cut(a)).slice(0,4),rail=P.filter(p=>p.b=='Promate'&&p.u).sort((a,b)=>a.u-b.u).filter((p,i,a)=>a.findIndex(q=>q.t==p.t)==i).slice(0,9);
+const B0=fillB({});
+const va=by(1684)||P.filter(p=>p.k=='mon')[0],vb=by(1685)||P.filter(p=>p.k=='mon')[1];
+function fill(){$('#ofs').innerHTML=off.map(p=>`<li data-item><a class="oi" href="${url(p)}">${img(p)}</a><div><h3><a href="${url(p)}"><bdi>${esc(nm(p))}</bdi></a></h3><p class="mt2"><span>${was(p)}</span><i>${MIN}</i><span class="mn2">${money(p.o-p.u,p.lo-p.l)}</span><i>${EQ}</i><strong>${cost(p)}</strong></p></div><button class="pl" data-add="${p.id}" data-icon>${PLUS}</button></li>`).join('');
+  $('#rail').innerHTML=rail.map(p=>`<article class="rc" data-item><a href="${url(p)}">${img(p)}<span>${ty(p)}</span><bdi>${esc(p.m)}</bdi></a><button data-add="${p.id}" data-icon class="rp">${PLUS}<b>${cost(p)}</b></button></article>`).join('');
+  $('#lc').innerHTML=SLOTS.filter(s=>B0[s.k]!=null).map((s,i)=>{const p=by(B0[s.k]);return`<li style="--i:${i}"><i>${i?PLUS:''}</i>${img(p)}<span>${s.n}<bdi>${esc(p.m)}</bdi></span><b>${cost(p)}</b></li>`}).join('');odoM($('#lt'),0,0);if($('.long').classList.contains('in'))odoM($('#lt'),costB(B0),SLOTS.reduce((a,{k})=>a+(B0[k]!=null?pl(by(B0[k])):0),0));
+  if(va&&vb){const s=(a,b)=>Object.fromEntries((a.eq||[]).map((x,i)=>[x,b.eq?.[i]]));$('#vw').innerHTML=`<a class="va" href="${url(vb)}">${img(vb)}<h3><bdi>${esc(vb.m)}</bdi></h3><p>${lt(su(vb))}</p><b>${cost(vb)}</b></a><i>${MIN}</i><a class="va" href="${url(va)}">${img(va)}<h3><bdi>${esc(va.m)}</bdi></h3><p>${lt(su(va))}</p><b>${cost(va)}</b></a><i>${EQ}</i><div class="vr"><b class="big">${money(Math.abs(vb.u-va.u),Math.abs(vb.l-va.l))}</b><p>${(vb.eq||[]).filter((x,i)=>x!=va.eq?.[i]).map((x)=>`<span>${lt(va.eq[vb.eq.indexOf(x)])} ${T('مقابل','vs')} ${lt(x)}</span>`).join('')}<span>${(n=>n?T(`والباقي نفسه بـ${n==1?'نقطة':n==2?'نقطتين':n+' نقاط'}: `,'Same on: ')+lt(vb.eq.filter((x,i)=>x==va.eq?.[i]).join(', ')):'')((vb.eq||[]).filter((x,i)=>x==va.eq?.[i]).length)}</span></p><a class="b" href="compare.html?ids=${va.id}-${vb.id}">${T('شوف الطرح كامل','See the full comparison')}</a></div>`}
+  sync()}
+new IntersectionObserver((a,o)=>{if(a[0].isIntersecting){o.disconnect();setTimeout(()=>odoM($('#lt'),costB(B0),SLOTS.reduce((s,{k})=>s+(B0[k]!=null?pl(by(B0[k])):0),0)),500)}},{threshold:.3}).observe($('.long'));$('#leq').innerHTML=EQ;$('#bp').innerHTML=PLUS;
+$('#bw').innerHTML=SHOP.br.map(b=>`<article><h3>${T(b.n,b.e)}</h3><p>${T(b.a,b.ae)}</p><button data-demo>${ic('tel')}<bdi>${b.t}</bdi></button></article>`).join('')+`<article class="wa"><h3>${T('ما بدك تطلع؟','Rather not go out?')}</h3><p>${T('اكتبلهن عالواتساب شو ناقصك.','Message them on WhatsApp.')}</p><button class="b" data-demo>${T('واتساب','WhatsApp')} <bdi>${SHOP.wa}</bdi></button></article>`;
+const BN=new Map;P.forEach(p=>BN.set(p.b,(BN.get(p.b)||0)+1));$('#bnl').innerHTML=[...BN].filter(x=>x[0]).sort((a,b)=>b[1]-a[1]).map(([b,n],i)=>`${i?PLUS:''}<a href="category.html?k=all&b=${encodeURIComponent(b)}">${esc(b)}</a>`).join('');
+/* شريط الشعار: بينزل من فوق، بيصير خط الجمع، وبيكمّل لتحت */
+function heroR(){const s=$('.er0'),h=$('.eq'),r=h.getBoundingClientRect(),t=$('.res').getBoundingClientRect(),w=r.width,H=r.height,y=t.top-r.top-(small.matches?4:14);s.setAttribute('viewBox',`0 0 ${w} ${H}`);const m=small.matches,tv=m?26:58,th=m?8:18,R=en?1-.0:0,a=m?w-22:w-70,b=m?30:120;let p=en?[[-120,y],[w-b,y],[w-b,H+60]]:[[a,-90],[a,y],[b,y],[b,H+60]];const y0=p[0][1];p=p.map(([x,yy])=>[x+K*(y-y0),yy]);ribbon(s,p,tv,th)}
+new IntersectionObserver(a=>document.body.classList.toggle('eqv',a[0].isIntersecting),{threshold:.25}).observe($('.eq'));eq(1);fill();start();fam(LL[0]?.[1]??0);heroR();document.fonts.ready.then(heroR);addEventListener('resize',heroR);new ResizeObserver(heroR).observe($('#terms'));requestAnimationFrame(()=>$('.eq').classList.add('in'));
+</script>
+</body>
+</html>

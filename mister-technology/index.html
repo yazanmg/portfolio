@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>تصميم متجر Mister Technology، متجر تجريبي</title>
+<meta name="description" content="متجر Mister Technology التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="تصميم متجر Mister Technology، متجر تجريبي">
+<meta property="og:description" content="متجر Mister Technology التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<script>try{if(JSON.parse(localStorage.getItem('mst-night')))document.documentElement.setAttribute('data-night','')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="home.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="expect" href="#rdy" blocking="render">
+</head>
+<body data-page="home" class="t3">
+<div id="hd"></div>
+<main>
+<section class="hero" aria-label="اختار كمبيوتر حسب ميزانيتك">
+  <div class="ask">
+    <h1>معك كم؟</h1>
+    <output class="big" for="rg" id="big"></output>
+    <p class="alt" id="alt"></p>
+  </div>
+  <div class="ans">
+    <p class="use" id="use"></p>
+    <p class="parts" id="parts"></p>
+    <div class="go"><a class="b1" id="see" href="#">شوف الجهاز</a><button class="b2" id="put">ضيفه للطلب</button></div>
+    <div class="chips" role="group" aria-label="شو بدك تعمل فيه؟" id="chips"><button data-f="all" aria-pressed="true">كل الأجهزة</button><button data-f="game" aria-pressed="false">ألعاب</button><button data-f="work" aria-pressed="false">شغل ودراسة</button><button data-f="edit" aria-pressed="false">مونتاج وتصميم</button></div>
+  </div>
+  <a class="pc" id="pc" href="#" tabindex="-1" aria-hidden="true"></a>
+  <div class="rule" id="rule"><div class="ticks" id="ticks" aria-hidden="true"></div><input type="range" id="rg" min="0" value="0" step="1" aria-label="ميزانيتك"><div class="fill9" aria-hidden="true"></div><div class="man" id="man" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.500 6 3 12l5.500 6M15.500 6 21 12l-5.500 6"/></svg></div><div class="ends" aria-hidden="true"><span id="lo"></span><span>اسحب الحلقة لعند ميزانيتك</span><span id="hi"></span></div></div>
+</section>
+
+<section class="want"><h2>شو بدك؟</h2><p class="s" id="want"></p>
+<p class="also">وعنا كمان <button data-demo>لابتوبات</button>، <button data-demo>بلايستيشن وألعاب</button>، <button data-demo>أجهزة إلكترونية</button>، <button data-demo>مفاتيح رقمية</button>، و<button data-demo>شاشات LED</button>.</p></section>
+
+<section aria-labelledby="nu"><div class="hd2"><h2 id="nu">جديد ولا مستعمل؟</h2><div class="chips" role="group" aria-label="حالة المنتج" id="sts"></div></div><div class="tiles rail" id="rail"></div></section>
+
+<section class="lay t5"><div><h2>بدك تركّبه على ذوقك؟</h2><p class="lead">اختار القطع وحدة وحدة. وكل ما تضيف قطعة، بنقلك إذا بتركب مع الباقي قبل ما تدفع.</p><a class="b1" href="build.html">افرد القطع</a></div><div class="knoll" id="knoll"></div></section>
+
+<section class="duo"><h2>محتار بين اتنين؟</h2><div class="two" id="two"></div><div class="diff"><p id="diff"></p><a class="b1" id="dgo" href="#">شوف الفرق كامل</a></div></section>
+
+<section class="qist" id="qist"><div><h2>بدك تقسّط؟</h2><label for="qr">سعر الجهاز: <b id="qp"></b></label><input type="range" id="qr" min="200" max="6000" step="50" value="1500"><div class="chips" role="group" aria-label="عدد الأشهر" id="qm"><button data-m="12" aria-pressed="false">سنة</button><button data-m="24" aria-pressed="false">سنتين</button><button data-m="36" aria-pressed="true">3 سنين</button></div></div>
+<div><p class="m"><span id="qv"></span></p><p class="lead">كل شهر تقريباً، قبل ربح البنك. الرقم النهائي بيعطيك ياه البنك، والأقساط بالليرة السورية.</p><ul><li>بدون دفعة أولى، ولحد 3 سنين</li><li>بتقدّم الطلب أونلاين، والبنك بيتواصل معك خلال 48 ساعة ليكمّل الأوراق</li><li>الراتب لازم يكون <span class="nb">30,000 ل.س</span> جديدة أو أكتر</li><li>الأوراق: بيان راتب، وثيقة غير محكوم، وسند إقامة حديث</li></ul><button class="b1" data-demo>قدّم طلب تقسيط</button></div></section>
+
+<section class="talk" id="talk"><h2>مين بدك تحكي؟</h2><div id="who"></div></section>
+</main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="logo.js"></script><script src="base.js"></script>
+<script>
+/* المسطرة */
+const ALL=P.filter(p=>isPC(p)&&!p.soon).sort((a,b)=>a.u-b.u),TEST={all:()=>1,game:p=>p.t>0,work:p=>p.t==0||p.t==1&&p.u<900,edit:p=>p.t>=3&&p.r>=32};
+let L=ALL,at=0,shown=0,raf,intro=0;const rg=$('#rg'),man=$('#man');
+const big=n=>{$('#big').textContent=cur=='usd'?'$'+f(n):f(syp(n));$('#big').classList.toggle('l',cur!='usd')};
+const roll=to=>{cancelAnimationFrame(raf);if(calm){shown=to;return big(to)}const a=shown,t0=performance.now();const g=t=>{const k=Math.min(1,(t-t0)/260);shown=Math.round(a+(to-a)*(1-(1-k)**3));big(shown);if(k<1)raf=requestAnimationFrame(g)};raf=requestAnimationFrame(g)};
+const cache={},load=p=>p&&(cache[p.id]??=Object.assign(new Image(),{src:`img/${p.id}.webp`,alt:''}));
+function show(i,quiet){$('#pc').style.setProperty('--dir',i>=at?1:-1);at=i;const p=L[i],n=L.length-1||1;document.body.className='t'+band(p.u);rg.value=i;rg.setAttribute('aria-valuetext',`${cur=='usd'?fd(p.u)+' دولار':f(syp(p.u))+' ليرة'}، ${p.n}، ${USE[p.t]}`);
+  $('#rule').style.setProperty('--x',i/n);$$('#ticks i').forEach((t,j)=>t.style.setProperty('--m',Math.exp(-((j-i)**2)/9).toFixed(3)));
+  roll(p.u);$('#alt').innerHTML=(cur=='usd'?inS(syp(p.u)):inD(p.u));$('#use').innerHTML=lt(USE[p.t]);$('#parts').innerHTML=lt([p.n,p.c,p.g&&`كرت ${p.g}${p.v?' '+p.v+'GB':''}`,p.r&&`رام ${p.r}GB`,p.d&&`تخزين ${gbs(p.d)}`].filter((x,j)=>x&&!(j==0&&p.g)).join('، '));
+  $('#see').href=$('#pc').href=url(p);$('#put').dataset.add=p.id;$('#put').textContent=cart.has(p.id)?'صار بطلبك، شوفه':'ضيفه للطلب';
+  if(quiet!=2){const box=$('#pc'),im=load(p);const put=()=>{if(L[at]!=p&&!intro)return;const c=im.cloneNode();c.alt=p.n;c.className=quiet?'':'in';box.replaceChildren(c,...(tagOf(p)?[Object.assign(document.createElement('span'),{className:'tag'+(tagOf(p)=='عرض'?' of':''),textContent:tagOf(p)})]:[]))};im.complete?put():im.onload=put;
+  if(!intro)[1,-1,2,-2,3].forEach(d=>load(L[i+d]))}qset(p.u)}
+const setL=k=>{const keep=L[at]?.u??1500;L=ALL.filter(TEST[k]);rg.max=L.length-1;$('#ticks').innerHTML=L.map(()=>'<i></i>').join('');$('#lo').innerHTML=money(L[0].u);$('#hi').innerHTML=money(L.at(-1).u);let b=0;L.forEach((p,i)=>{if(Math.abs(p.u-keep)<Math.abs(L[b].u-keep))b=i});show(b)};
+rg.oninput=()=>show(+rg.value);let tt;rg.addEventListener('input',()=>{clearTimeout(tt);tt=setTimeout(()=>tip(man),220)});
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x==b));setL(b.dataset.f)};
+
+/* الأقسام */
+const wl=k=>{const c=kind(k),m=Math.min(...P.filter(p=>p.k==k).map(p=>p.u)),av=P.filter(p=>p.k==k).map(p=>p.u).sort((a,b)=>a-b);return `<a class="t${band(av[av.length>>1])}" href="category.html?k=${k}"><img src="img/${c.im}.webp" alt="" loading="lazy">${c.o}</a>`};
+$('#want').innerHTML=`بدي ${wl('pc')}، ${wl('mini')}، ${wl('mon')}، ${wl('chair')}، ولا ${wl('table')}. لأ، بدي قطعة: ${['gpu','cpu','board','ram','ssd','cool','psu','case'].map(wl).join('، ')}، ${wl('acc')}، أو ${wl('nas')}.`;
+/* الحالة */
+const ST=[['nw','وصل جديد',p=>p.nw&&!p.used],['off','عروض',p=>p.off],['used','مستعمل',p=>p.used],['soon','قريباً',p=>p.soon]];let st='nw';
+const rail=()=>{$('#sts').innerHTML=ST.map(([k,n])=>`<button data-s="${k}" aria-pressed="${k==st}">${n}</button>`).join('');const r=P.filter(ST.find(x=>x[0]==st)[2]);const pickd=st=='nw'?[1700,2289,2692,734,917,3434,2444,2520].map(by):r.slice(0,8);$('#rail').innerHTML=pickd.map(p=>tile(p,{notag:1})).join('');$('#rail').scrollTo?.({left:0})};
+$('#sts').onclick=e=>{const b=e.target.closest('button');if(b){st=b.dataset.s;rail()}};
+$('#knoll').innerHTML=[2690,898,940,2457].map(i=>`<figure>${img(by(i))}</figure>`).join('');
+/* اتنين */
+const D=[by(1701),by(1712)];
+const duo=()=>{$('#two').innerHTML=D.map(p=>`<a class="t${band(p.u)}" href="${url(p)}">${img(p)}<div><h3>${lt(p.g)}</h3><p>${lt(p.c+'، رام '+p.r+'GB')}</p><div class="pr">${money(p.u)}</div></div></a>`).join('');$('#diff').innerHTML=`الفرق ${money(Math.abs(D[1].u-D[0].u))}. الأول بيلعب على شاشة <bdi>Full HD</bdi>، والتاني بيكفيك على <bdi>2K</bdi> ورامه أحدث.`;$('#dgo').href='compare.html?ids='+D.map(p=>p.id).join('-')};
+/* التقسيط */
+let mo=36;const qdraw=()=>{const u=+$('#qr').value;$('#qp').innerHTML=money(u);$('#qv').innerHTML=cur=='usd'?'$'+f(Math.ceil(u/mo)):f(Math.ceil(syp(u)/mo/50)*50)+' <small>ل.س</small>'},qset=u=>{$('#qr').value=u;qdraw()};
+$('#qr').oninput=qdraw;$('#qm').onclick=e=>{const b=e.target.closest('button');if(!b)return;mo=+b.dataset.m;$$('#qm button').forEach(x=>x.setAttribute('aria-pressed',x==b));qdraw()};
+$('#who').innerHTML=[['كمبيوتر ولابتوب','مبيعات، وشاشات LED وحلول الشركات','0991146677',1],['بلايستيشن وإكسسوارات','وأجهزة إلكترونية ومفاتيح رقمية','0991146677',2],['الصيانة','فحص وتصليح ومتابعة كفالة','0991146677',3],['التقسيط','عن طريق البنك','0991146677',4],['عندك شكوى؟','منسمعك ومنرد عليك','0991146677',5]].map(([a,b,n,t])=>`<div class="who t${t}"><h3>${a}</h3><p><bdi class="n">${n}</bdi>${b}</p><div><button class="b1" data-demo aria-label="واتساب ${a}">واتساب</button><button class="b2" data-demo aria-label="اتصل بـ${a}">اتصل</button></div></div>`).join('');
+document.addEventListener('cart',()=>{const p=L[at];if(p)$('#put').textContent=cart.has(p.id)?'صار بطلبك، شوفه':'ضيفه للطلب'});
+document.addEventListener('cur',()=>{setL($('#chips [aria-pressed=true]').dataset.f);rail();duo();qdraw()});
+intro=1;setL('all');rail();duo();setTimeout(tip,600);
+if(!calm&&matchMedia('(hover:hover)').matches)$('.hero').onpointermove=e=>{const s=$('#pc').style;s.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));s.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))};
+/* أول ما تفتح: الحلقة بتمشي من أرخص جهاز لنص المسطرة، مرة وحدة */
+{const to=L.findIndex(p=>p.id==1200);if(calm||scrollY>50){intro=0;show(to,1)}else{let t0,last=-1,stop=0;show(to,1);show(0,2);const end=()=>{stop=1;intro=0};['pointerdown','input','keydown'].forEach(n=>rg.addEventListener(n,end,{once:true}));$('#chips').addEventListener('click',end,{once:true,capture:true});const go=t=>{if(stop)return;t0??=t;const k=Math.min(1,(t-t0)/1500),e=k<.5?4*k**3:1-(-2*k+2)**3/2,i=Math.round(to*e);if(k==1)intro=0;if(i!=last||k==1){last=i;show(i,k<1?2:1)}k<1?requestAnimationFrame(go):setTimeout(()=>tip(man),150)};setTimeout(()=>requestAnimationFrame(go),350)}}
+</script>
+<i id="rdy" hidden></i></body></html>

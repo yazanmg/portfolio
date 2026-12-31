@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>المنتجات، Mister Technology، متجر تجريبي</title>
+<meta name="description" content="متجر Mister Technology التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="المنتجات، Mister Technology، متجر تجريبي">
+<meta property="og:description" content="متجر Mister Technology التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<script>try{if(JSON.parse(localStorage.getItem("syt-night")))document.documentElement.setAttribute("data-night","")}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="expect" href="#rdy" blocking="render">
+</head>
+<body data-page="cat">
+<div id="hd"></div>
+<main><h1 class="h1" id="h"></h1><nav class="kinds" id="kinds" aria-label="الأنواع"></nav>
+<div class="bands" id="bands" role="group" aria-label="السعر"></div>
+<div class="bar" id="bar"></div><div class="tiles" id="g"></div><div class="more" id="more"></div></main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="logo.js"></script><script src="base.js"></script>
+<script>
+const U=new URLSearchParams(location.search),K=U.get('k')||'pc',Q=U.get('q')||'';
+const G={parts:['قطع الكمبيوتر',['gpu','cpu','board','ram','ssd','cool','psu','case']],desk:['كراسي وطاولات',['chair','table','acc']],all:['كل المنتجات',KINDS.map(k=>k.k)]};
+const grpOf=G[K]?K:Object.keys(G).find(g=>g!='all'&&G[g][1].includes(K)),ks=G[K]?G[K][1]:[K];
+const mk=p=>/Ryzen/.test(p.c||p.n)?'AMD':/Apple/.test(p.c)?'Apple':'Intel';
+const SPEC={pc:[['لشو بدك ياه؟',p=>USE[p.t]],['الرام',p=>p.r&&p.r+'GB'],['المعالج',mk]],mini:[['المعالج',mk]],gpu:[['المعالج الرسومي',p=>p.g],['لأي شاشة؟',p=>USE[p.t]],['ذاكرة الكرت',p=>p.v+'GB']],cpu:[['الشركة',mk],['السوكيت',p=>p.F.so],['كرت مدمج',p=>p.F.ig?'فيه كرت مدمج':'بده كرت شاشة']],board:[['السوكيت',p=>p.F.so],['نوع الرام',p=>'DDR'+p.F.dd],['القياس',p=>p.F.ff]],ram:[['النوع',p=>'DDR'+p.F.dd],['السعة',p=>p.gb+'GB']],ssd:[['السعة',p=>gbs(p.gb)],['النوع',p=>p.F.ex?'خارجي':p.F.hd?'هارد عادي':'NVMe داخلي']],cool:[['النوع',p=>p.F.aio?'مائي':'هوائي'],['القياس',p=>p.F.aio&&p.F.aio+'mm']],psu:[['القدرة',p=>p.F.w+'W']],case:[['القياس',p=>p.F.ff],['اللون',p=>({white:'أبيض',pink:'زهري',black:'أسود'})[p.col]]],mon:[['الدقة',p=>p.res],['القياس',p=>p.inch+' إنش'],['السرعة',p=>p.hz>=240?'240Hz وطالع':p.hz>=144?'144Hz لـ239Hz':'أقل من 144Hz']]};
+const S={b:new Set((U.get('b')||'').split('').map(Number).filter(Boolean)),st:U.get('s')||'',br:'',sp:[],o:Q?'':'up',n:24};
+const base=P.filter(p=>ks.includes(p.k)&&(!Q||find(Q).includes(p))),ORD=Q?find(Q):null;
+document.title=(Q||(G[K]?.[0]??kind(K).n))+'، Mister Technology، متجر تجريبي';
+$('#h').textContent=Q?`نتائج «${Q}»`:G[K]?.[0]??kind(K).n;
+const tabs=Q?[]:grpOf?[[grpOf,'الكل'],...(grpOf=='all'?KINDS:G[grpOf][1].map(kind)).map(k=>[k.k,k.n])]:K=='pc'||K=='mini'?[['pc','كمبيوترات جاهزة'],['mini','كمبيوترات صغيرة']]:[];
+$('#kinds').innerHTML=tabs.map(([k,n])=>`<a href="?k=${k}"${k==K?' aria-current="page"':''}>${n}</a>`).join('');$('#kinds').hidden=!tabs.length;
+const STS={new:['جديد',p=>!p.used&&!p.soon],used:['مستعمل',p=>p.used],off:['عروض',p=>p.off],nw:['وصل جديد',p=>p.nw],soon:['قريباً',p=>p.soon]};
+const ok=(p,skip)=>(skip=='b'||!S.b.size||S.b.has(band(p.u)))&&(!S.st||STS[S.st][1](p))&&(!S.br||p.b==S.br)&&S.sp.every((v,i)=>!v||SPEC[K][i][1](p)==v);
+const sel=(id,l,opts,v)=>`<label><span class="sr">${l}</span><select data-f="${id}"${v?' class="set"':''}><option value="">${l}</option>${opts.map(([o,t])=>`<option value="${o}"${o==v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+const count=(fn)=>{const m=new Map;base.forEach(p=>{const v=fn(p);if(v)m.set(v,(m.get(v)||0)+1)});return[...m].sort((a,b)=>isNaN(parseFloat(a[0]))?String(a[0]).localeCompare(b[0]):parseFloat(a[0])-parseFloat(b[0])).map(([v,n])=>[v,`${v} (${n})`])};
+function draw(){
+  const L=base.filter(p=>ok(p));L.sort((a,b)=>S.o=='up'?a.u-b.u:S.o=='dn'?b.u-a.u:ORD?ORD.indexOf(a)-ORD.indexOf(b):0);
+  const E=[0,...EDGE],lab=i=>i==0?`لحد ${money(150)}`:i==4?`فوق ${money(3000)}`:`${cur=='usd'?money(E[i]):`<span class="nb">${f(syp(E[i]))}</span>`} لـ ${money(E[i+1])}`;
+  $('#bands').classList.toggle('on',S.b.size>0);$('#bands').innerHTML=[0,1,2,3,4].map(i=>{const n=base.filter(p=>ok(p,'b')&&band(p.u)==i+1).length;return `<button class="t${i+1}" data-b="${i+1}" aria-pressed="${S.b.has(i+1)}"${n||S.b.has(i+1)?'':' disabled'}><span>${lab(i)}</span><small>${!n?'ما في':n==1?'منتج واحد':n==2?'منتجين':n>10?n+' منتج':n+' منتجات'}</small></button>`}).join('');
+  const st=Object.entries(STS).map(([k,[n,fn]])=>[k,n,base.filter(fn).length]).filter(x=>x[2]).map(([k,n,c])=>[k,`${n} (${c})`]);
+  $('#bar').innerHTML=(SPEC[K]||[]).map(([l,fn],i)=>[i,l,count(fn)]).filter(x=>x[2].length>1).map(([i,l,o])=>sel('sp'+i,l,o,S.sp[i])).join('')+(st.length>1?sel('st','الحالة',st,S.st):'')+(count(p=>p.b).length>1?sel('br','الشركة',count(p=>p.b),S.br):'')+`<label><span class="sr">الترتيب</span><select data-f="o">${ORD?`<option value="">الأقرب لبحثك</option>`:''}<option value="up"${S.o=='up'?' selected':''}>من الأرخص</option><option value="dn"${S.o=='dn'?' selected':''}>من الأغلى</option></select></label>`+((S.b.size||S.st||S.br||S.sp.some(Boolean))?'<button class="tx" data-clear>شيل الفلاتر</button>':'')+`<p class="res" role="status">${L.length==base.length?L.length+' بالقائمة':`${L.length} من ${base.length}`}</p>`;
+  $('#g').innerHTML=L.slice(0,S.n).map(p=>tile(p,{cmp:1})).join('')||'';
+  $('#more').innerHTML=L.length?L.length>S.n?`<button class="b2" data-more>شوف ${Math.min(24,L.length-S.n)} كمان</button>`:'':`<div class="none"><h2>ما في شي بهالمواصفات</h2><button class="b1" data-clear>شيل الفلاتر</button></div>`;$('#more').hidden=!$('#more').innerHTML;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-b],[data-clear],[data-more]');if(!t)return;if(t.dataset.b){const b=+t.dataset.b;S.b.has(b)?S.b.delete(b):S.b.add(b);const x=$('#bands').scrollLeft;S.n=24;draw();$('#bands').scrollLeft=x;$(`[data-b="${b}"]`).focus({preventScroll:true})}else if('more' in t.dataset){S.n+=24;draw()}else{S.b.clear();S.st=S.br='';S.sp=[];draw()}});
+$('#bar').onchange=e=>{const f=e.target.dataset.f,v=e.target.value;if(f.startsWith('sp'))S.sp[+f.slice(2)]=v;else S[f]=v;S.n=24;draw();$(`[data-f="${f}"]`)?.focus({preventScroll:true})};
+document.addEventListener('cur',draw);draw();
+</script><i id="rdy" hidden></i></body></html>

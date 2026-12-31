@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>المقارنة، Diamond Plus، متجر تجريبي</title>
+<meta name="description" content="متجر Diamond Plus التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="المقارنة، Diamond Plus، متجر تجريبي">
+<meta property="og:description" content="متجر Diamond Plus التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<script>try{if(JSON.parse(localStorage.getItem('dmp-night')))document.documentElement.setAttribute('data-night','')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="home.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body data-page="cmp">
+<div id="hd"></div>
+<main>
+<div class="cth" style="margin-top:34px"><h1 data-en="What’s the difference?">شو الفرق؟</h1><p class="lead" id="sy"></p></div>
+<div id="cx"></div>
+<dialog id="pickr" class="wide" aria-label="اختار منتج" data-en-label="Choose a product"><div class="dh"><h2 id="pt"></h2><button class="ib" data-close id="px"></button></div><div class="pk" id="pk"></div><div class="pg2" id="pgr"></div></dialog>
+</main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="site.js"></script><script src="core.js"></script><script src="logo.js"></script><script src="ui.js"></script>
+<script>
+if(Qs.get('ids')){const a=Qs.get('ids').split('-').map(by).filter(Boolean);picks=a.filter(p=>grp(p)==grp(a[0])).slice(0,4).map(p=>p.id);mem.set('cmp',picks)}
+let base=0,only=false,kk='nb';$('#px').innerHTML=ic('x');$('#px').setAttribute('aria-label',T('سكّر','Close'));
+const NX={ram:[T('الرام','Memory'),x=>x+'GB'],ssd:[T('السعة','Capacity'),gbs],vr:[T('ذاكرة الكرت','Video memory'),x=>x+'GB'],size:[T('حجم الشاشة','Screen size'),x=>x+'"'],hz:[T('معدل التحديث','Refresh rate'),x=>x+'Hz'],cores:[T('عدد الأنوية','Cores'),x=>x],mh:[T('السرعة','Speed'),x=>x+'MHz'],rd:[T('سرعة القراءة','Read speed'),x=>x+'MB/s'],w:[T('الاستطاعة','Wattage'),x=>x+'W'],rad:[T('الرادياتير','Radiator'),x=>x+'mm'],bay:[T('محلات الهاردات','Drive bays'),x=>x]},SKIP=['الرام','السعة','ذاكرة الكرت','حجم الشاشة','تحديث الشاشة','معدل التحديث','الحجم','الاستطاعة','سرعة القراءة','السرعة'];
+const dl=(d,t)=>d?`<small class="dl ${d>0?'up':'dn'}">${d>0?'+':'−'} ${t}</small>`:`<small class="dl">${T('نفسه','same')}</small>`;
+function rows(A){const B=A[base],R=[];R.push([T('السعر','Price'),A.map((p,i)=>cost(p)+(i!=base&&p.u!=null&&B.u!=null?dl(p.u-B.u,money(Math.abs(p.u-B.u),Math.abs(pl(p)-pl(B)))):'')),A.map(p=>p.u)]);
+  for(const k in NX){const v=A.map(p=>p.x?.[k]);if(v.some(x=>x!=null))R.push([NX[k][0],v.map((x,i)=>x==null?'':`<bdi>${NX[k][1](x)}</bdi>`+(i!=base&&v[base]!=null?dl(x-v[base],`<bdi>${NX[k][1](+Math.abs(x-v[base]).toFixed(1))}</bdi>`):'')),v])}
+  R.push([T('التوفر','Availability'),A.map(p=>p.no?T('مو متوفر هلق','Out of stock'):T('متوفر','In stock')),A.map(p=>!!p.no)]);if(A.some(p=>p.w))R.push([T('الكفالة','Warranty'),A.map(p=>p.w?T(`${p.w} شهر`,`${p.w} months`):''),A.map(p=>p.w)]);
+  const L=new Map;A.forEach(p=>p.sp.forEach(([a,e])=>SKIP.includes(a)&&A.some(q=>q.x&&Object.keys(q.x).some(k=>NX[k]))||L.set(a,e)));L.forEach((e,a)=>{const v=A.map(p=>p.sp.find(s=>s[0]==a)?.[2]||'').map(sv);R.push([T(a,e),v.map(x=>x?`<span class="lv" dir="auto">${esc(x.length>170?x.slice(0,170).replace(/\s\S*$/,'')+'…':x).replace(/ \| /g,'<br>')}</span>`:''),v])});return R.map(r=>[...r,new Set(r[2].map(x=>String(x??'').toLowerCase())).size>1])}
+function draw(){const A=picks.map(by),n=A.length;if(base>=n)base=0;const u=new URLSearchParams;if(n)u.set('ids',picks.join('-'));history.replaceState(null,'',n?'?'+u:location.pathname);
+  if(!n){$('#sy').textContent=T('حطّ منتجين جنب بعض، ومنطرحهن لنشوف شو بيفرق.','Put two products side by side and we subtract them.');const S=[['nb'],['mon'],['gpu'],['cpu']].map(([k])=>{const l=P.filter(p=>p.k==k&&p.u&&!p.no&&!(k=='mon'&&p.x?.size<20)).sort((a,b)=>a.u-b.u),i=Math.floor(l.length*.4);return l.length>1?[l[i],l[i+1]||l[i-1]]:0}).filter(Boolean);$('#cx').innerHTML=`<ul class="prs">${S.map(([a,b])=>`<li><a href="compare.html?ids=${a.id}-${b.id}">${img(a)}<i>${MIN}</i>${img(b)}<span>${kn(a.k)}<bdi>${esc(a.m)}</bdi><bdi>${esc(b.m)}</bdi></span></a></li>`).join('')}</ul><div style="margin:40px 8px"><button class="b" data-more>${PLUS}${T('اختار بنفسي','Choose my own')}</button></div>`;return sync()}
+  const R=rows(A),q=R.filter(r=>r[3]).length;$('#sy').textContent=n<2?T('زيد واحد تاني لنطرحهن من بعض.','Add another one to compare.'):T(`في ${q} ${q<11&&q>2?'فروقات':'فرق'} من أصل ${R.length} ${R.length<11&&R.length>2?'نقاط':'نقطة'}.`,`${q} of ${R.length} points differ.`);
+  $('#cx').innerHTML=`<div class="cb"><label class="stk"><input type="checkbox" id="ol"${only?' checked':''}>${T('بس الفروقات','Differences only')}</label></div><div class="ctb" style="--c:${n+(n<4?1:0)}" role="table" aria-label="${T('المقارنة','Comparison')}"><div class="rw hdr" role="row"><span role="columnheader" class="ec"><span class="sr">${T('المنتج','Product')}</span></span>${A.map((p,i)=>`<div role="columnheader" data-item class="${i==base?'bs':''}">${i?`<i class="mn1">${MIN}</i>`:''}<a href="${url(p)}">${img(p,'')}</a><h3><a href="${url(p)}"><bdi>${esc(nm(p))}</bdi></a></h3><div class="hb1"><button class="pl" data-add="${p.id}" data-icon>${PLUS}</button><button class="ib" data-pick="${p.id}" aria-label="${T('شيل من المقارنة: ','Remove: ')+esc(nm(p))}">${ic('x')}</button></div>${n>1?`<button class="tb bsb" data-base="${i}" aria-pressed="${i==base}">${i==base?T('عم نقيس عليه','Measured against'):T('قيس عليه','Measure against')}</button>`:''}</div>`).join('')}${n<4?`<div class="nw1"><button data-more>${PLUS}<span>${T('زيد واحد','Add one')}</span></button></div>`:''}</div>
+${R.filter(r=>!only||r[3]).map(r=>`<div class="rw${r[3]?' df':''}" role="row"><span role="rowheader">${r[0]}</span>${r[1].map(x=>`<div role="cell">${x||`<span class="na">${T('مو مذكور','Not listed')}</span>`}</div>`).join('')}${n<4?'<div></div>':''}</div>`).join('')}</div>`;sync()}
+function pk(k){kk=k;const g=picks.length?grp(by(picks[0])):0;$('#pt').textContent=T('شو بدك تقارن؟','What to compare?');$('#pk').innerHTML=g?'':SITE.kinds.filter(x=>P.filter(p=>p.k==x.k).length>1).map(x=>`<button class="tb" data-k="${x.k}" aria-pressed="${x.k==k}">${T(x.n,x.e)}</button>`).join('');$('#pgr').innerHTML=P.filter(p=>(g?grp(p)==g:p.k==k)&&!picks.includes(p.id)).sort((a,b)=>(a.u??1e9)-(b.u??1e9)).map(p=>`<button class="pc2" data-put="${p.id}">${img(p)}<span><bdi>${esc(nm(p))}</bdi></span><b>${cost(p)}</b></button>`).join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-more],[data-k],[data-put],[data-base]');if(!t)return;const d=t.dataset;if('more' in d){pk(kk);$('#pickr').showModal()}else if(d.k)pk(d.k);else if(d.put){pick(d.put);if(picks.length>1)$('#pickr').close();else pk(kk)}else{base=+d.base;draw();$(`[data-base="${base}"]`)?.focus({preventScroll:true})}});
+document.addEventListener('change',e=>{if(e.target.id=='ol'){only=e.target.checked;draw();$('#ol').focus()}});['picks','cur'].forEach(e=>document.addEventListener(e,draw));draw();start();
+</script>
+</body>
+</html>

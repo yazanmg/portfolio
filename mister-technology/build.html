@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>ركّب جهازك، Mister Technology، متجر تجريبي</title>
+<meta name="description" content="متجر Mister Technology التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="ركّب جهازك، Mister Technology، متجر تجريبي">
+<meta property="og:description" content="متجر Mister Technology التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<script>try{if(JSON.parse(localStorage.getItem("syt-night")))document.documentElement.setAttribute("data-night","")}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="tools.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="expect" href="#rdy" blocking="render">
+</head>
+<body data-page="build">
+<div id="hd"></div>
+<main><div class="bhd"><h1 class="h1">افرد القطع</h1><div><p style="margin-bottom:8px;font-weight:500">أو ابدأ من تجميعة، وغيّر فيها:</p><div class="chips" id="sets"></div></div></div>
+<div class="mat" id="mat"></div><div class="share" id="share" role="img"></div>
+<div class="res2"><div><h2 id="vt" role="status"></h2><ul class="ch" id="ch"></ul></div><div class="sum2" id="sum"></div></div></main>
+<div id="ft"></div>
+<dialog class="side" id="pick" aria-labelledby="pt"><header><h2 id="pt"></h2><button class="ic" data-close aria-label="سكّر"></button></header><div class="bd"></div></dialog>
+<script src="data.js"></script><script src="logo.js"></script><script src="base.js"></script><script src="rig.js"></script>
+<script>
+const q0=new URLSearchParams(location.search).get('b');let B=q0?openB(q0):mem.get('rig',null)||{},open=null,busy;$('#pick [data-close]').innerHTML=ico('x');
+$('#sets').innerHTML=SETS.map(([n],i)=>`<button data-set="${i}">${n}</button>`).join('')+'<button data-set="x">فضّي الطاولة</button>';
+const cell=([k,n,d],bad)=>{const p=by(B[k]);return p?`<div class="sl has t${band(p.u)}${bad?' no':''}" data-k="${k}">${k=='ram'&&p.F.st==1?`<button class="x2" data-x2 aria-pressed="${!!B.x2}">قطعتين</button>`:''}<div class="pt">${img(p,' ')}</div><p class="nm">${lt(p.n)}</p><div class="ft"><b>${money(p.u*qOf(B,k))}</b><span><button data-pick="${k}" aria-label="غيّر ${n}">غيّر</button><button data-rm="${k}" aria-label="شيل ${n}">شيل</button></span></div></div>`:`<div class="sl" data-k="${k}"><button class="em" data-pick="${k}">${ico('plus')}${n}<small>${d}</small></button></div>`};
+let prev={};
+function draw(){mem.set('rig',B);const o=checks(B),bad=new Set(o.filter(x=>x.st=='bad').flatMap(x=>x.ks)),n=SLOTS.filter(([k])=>B[k]).length,c=costB(B),l=left(B),W=['bad','need','warn','ask','ok'];
+  $('#mat').classList.remove('go');SLOTS.forEach(s=>{const h=cell(s,bad.has(s[0]));if(prev[s[0]]!=h){const e=$(`#mat [data-k=${s[0]}]`),t=document.createElement('template');t.innerHTML=h;e?e.replaceWith(t.content):$('#mat').append(t.content);prev[s[0]]=h}});
+  document.body.className=n?'t'+band(c):'';
+  $('#share').hidden=!n;$('#share').innerHTML=SLOTS.filter(([k])=>B[k]).map(([k,t])=>{const u=by(B[k]).u*qOf(B,k);return `<i class="t${band(by(B[k]).u)}" style="flex-grow:${u}">${u/c>.085?t:''}</i>`}).join('');$('#share').setAttribute('aria-label','وين راح المبلغ: '+SLOTS.filter(([k])=>B[k]).map(([k,t])=>`${t} ${Math.round(by(B[k]).u*qOf(B,k)/c*100)}%`).join('، '));
+  const has=s=>o.some(x=>x.st==s);
+  $('#vt').textContent=!n?'الطاولة فاضية. ابدأ بأي قطعة':has('bad')?'في قطع ما بتركب مع بعضها':has('need')?'ناقصك كرت شاشة':l.length?`لهلق تمام. ضايل ${l.length==1?l[0][1]:l.length==2?'قطعتين':l.length+' قطع'}`:has('ask')?'القطع متوافقة، والقياسات عالمحل':'كل شي بيركب مع بعضه';
+  $('#ch').innerHTML=o.sort((a,b)=>W.indexOf(a.st)-W.indexOf(b.st)).map(x=>`<li class="${x.st}">${x.st=='ok'?ico('ok'):`<b>${x.st=='ask'?'؟':'!'}</b>`}<span>${lt(x.t)}</span></li>`).join('');
+  const done=n&&!l.length&&!has('bad')&&!has('need');
+  $('#sum').innerHTML=n?`${price(c)}${watts(B)?`<p>بيصرف لحد ${watts(B)} واط وقت الضغط.</p>`:''}<div class="do">${done?'<button class="b1" data-go>ركّبها</button>':`<button class="b1" data-pick="${(has('bad')?[o.find(x=>x.st=='bad').ks[0]]:has('need')?['gpu']:l[0])[0]}">${has('bad')?'بدّل القطعة':'كمّل: '+(has('need')?'كرت الشاشة':l[0]?.[1])}</button>`}<button class="b2" data-buy>ضيف القطع للطلب</button></div><button class="tx" data-link>انسخ رابط التجميعة</button>`:'<p class="lead">كل قطعة بتحطها بتاخد لون سعرها، وبتشوف تحت وين راح المبلغ.</p>'}
+function picker(k){open=k;const [,n]=SLOTS.find(s=>s[0]==k),A=partsOf(k).map(p=>({p,bad:checks({...B,[k]:p.id}).find(x=>x.st=='bad'&&x.ks.includes(k))})).sort((a,b)=>a.p.u-b.p.u),row=({p,bad})=>`<button class="op t${band(p.u)}" data-put="${p.id}"${bad?' disabled':''} aria-current="${B[k]==p.id}"><span class="pi">${img(p)}</span><span><b>${lt(p.n)}</b><small>${lt(bad?bad.t:p.s)}${p.soon?'، جاي قريباً':p.used?'، مستعمل':''}</small></span><span class="pr">${money(p.u)}</span></button>`,G=A.filter(x=>!x.bad),X=A.filter(x=>x.bad);
+  $('#pt').textContent=n;$('#pick .bd').innerHTML=(G.map(row).join('')||'<p class="lead">ما في شي بيركب مع قطعك الحالية. بدّل قطعة تانية بالأول.</p>')+(X.length?`<details><summary>ما بتركب مع قطعك (${X.length})</summary>${X.map(row).join('')}</details>`:'');if(!$('#pick').open)$('#pick').showModal();$('#pick').scrollTop=0}
+const goAnim=()=>{if(busy)return;const m=$('#mat'),c=$('[data-k=case] img',m).getBoundingClientRect();$$('.sl.has:not([data-k=case]) img',m).forEach((i,j)=>{const r=i.getBoundingClientRect();i.style.setProperty('--dx',c.left+c.width/2-r.left-r.width/2+'px');i.style.setProperty('--dy',c.top+c.height/2-r.top-r.height/2+'px');i.style.setProperty('--dl',j*.17+'s')});m.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});busy=1;setTimeout(()=>m.classList.add('go'),calm?0:350);setTimeout(()=>{$('#vt').textContent='مبروك، جهازك جاهز';toast('التركيب والفحص عالمحل. ضيفه للطلب وقت ما بدك.');tip()},calm?50:3000);setTimeout(()=>{busy=0;m.classList.remove('go')},calm?1500:7200)};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-pick],[data-rm],[data-put],[data-set],[data-x2],[data-go],[data-buy],[data-link]');if(!t){const s=e.target.closest('.sl:not(.has)');if(s)picker(s.dataset.k);return}const d=t.dataset;
+  if(d.pick)picker(d.pick);else if(d.rm){delete B[d.rm];if(d.rm=='ram')delete B.x2;draw();$(`[data-k=${d.rm}] button`)?.focus()}
+  else if(d.put){B[open]=+d.put;if(open=='ram'&&by(d.put).F.st>1)delete B.x2;$('#pick').close();draw()}
+  else if(d.set){B=d.set=='x'?{}:{...SETS[d.set][1]};draw()}
+  else if('x2' in d){B.x2?delete B.x2:B.x2=1;draw()}
+  else if('go' in d)goAnim();
+  else if('buy' in d){SLOTS.forEach(([k])=>B[k]&&cart.set(B[k],qOf(B,k)));mem.set('cart',[...cart]);sync();$('#cart').showModal();tip()}
+  else if('link' in d){const u=location.href.split('?')[0]+'?b='+packB(B);try{await navigator.clipboard.writeText(u);toast('نسخنا الرابط. ابعته لمين ما بدك.')}catch{toast('ما قدرنا ننسخه من هالمتصفح.')}}});
+document.addEventListener('cur',()=>{prev={};$('#mat').innerHTML='';draw()});draw();
+</script><i id="rdy" hidden></i></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>الطلب، Diamond Plus، متجر تجريبي</title>
+<meta name="description" content="متجر Diamond Plus التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<meta property="og:title" content="الطلب، Diamond Plus، متجر تجريبي">
+<meta property="og:description" content="متجر Diamond Plus التجريبي من أعمالنا. الاسم وهمي، والمنتجات والأسعار للعرض بس.">
+<script>try{if(JSON.parse(localStorage.getItem('dmp-night')))document.documentElement.setAttribute('data-night','')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body data-page="out">
+<div id="hd"></div>
+<main>
+<section class="co" id="co" style="margin-top:0"><h1 data-en="Your order, added up.">طلبك، محسوب.</h1>
+<div class="cw"><div class="cs"><ol class="col" id="col"></ol><div class="tt"><span id="ceq"></span><div><b class="n" data-sum></b><small id="ask"></small></div></div><p class="also" id="oth"></p><p class="also" data-en="Payment is in Syrian pounds only. The dollar price is for reference.">الدفع بالليرة السورية حصراً. سعر الدولار للمعلومة بس.</p></div>
+<form class="cf" id="cf" novalidate>
+<fieldset><legend data-en="How would you like to get it?">كيف بدك تاخده؟</legend><div class="rd" id="rd"></div></fieldset>
+<fieldset><legend data-en="Who should they ask for?">مين بيسألوا عنه؟</legend><label class="fi"><span data-en="Your name">اسمك</span><input name="n" autocomplete="name"></label><label class="fi"><span data-en="Your mobile number">رقم موبايلك</span><input name="t" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09XX XXX XXX"></label><p class="er1" id="er" role="alert"></p><label class="fi"><span data-en="A note, if any">ملاحظة، إذا في</span><textarea name="o" rows="2"></textarea></label></fieldset>
+<fieldset><legend data-en="The message as it will arrive">الرسالة متل ما رح توصل</legend><pre class="msg" id="msg" aria-live="polite"></pre></fieldset>
+<div class="ac"><button class="b" id="go" type="submit" data-en="Send on WhatsApp">ابعت الطلب عالواتساب</button><button class="b g" type="button" data-demo data-en="Call instead">بفضّل اتصل</button></div></form></div></section>
+<section id="nil" class="mt" hidden><p class="z">0</p><h1 data-en="Nothing to add up yet">لسا ما في شي ينجمع</h1><p class="lead" data-en="Start with one piece and the sum starts with it.">بلّش بقطعة وحدة، والحساب بيبلّش معها.</p><a class="b" href="category.html?k=all" data-en="See the products">شوف المنتجات</a></section>
+</main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="site.js"></script><script src="core.js"></script><script src="logo.js"></script><script src="ui.js"></script>
+<script>
+const W=[...SHOP.br.map(b=>[b.k,T('بستلمه من صالة '+b.n,'Pick up from '+b.e),T(b.a,b.ae)]),['ask',T('بدي ياه يوصل لعندي','I’d like it delivered'),T('المحل بيقلك إذا بيوصل لمنطقتك وبكم','The shop will tell you if they reach your area, and the cost')]],F=$('#cf'),D=mem.get('form',{w:'dam'});
+$('#rd').innerHTML=W.map(([v,a,b])=>`<label><input type="radio" name="w" value="${v}"${D.w==v?' checked':''}><span><b>${a}</b>${b}</span></label>`).join('');for(const k of['n','t','o'])F[k].value=D[k]||'';$('#ceq').innerHTML=EQ;
+const plain=(u,l)=>cur=='usd'?'$'+fd(u):f(l)+T(' ل.س',' SYP');
+function msg(){const t=tot(),L=[T('مرحبا Diamond Plus، بدي هالطلب:','Hello Diamond Plus, I’d like to order:'),''];[...cart].forEach(([i,q],j)=>{const p=by(i);L.push(`${j?'+ ':''}${ty(p)}${q>1?' × '+q:''}${T('، ',', ')}${p.n}${p.n.includes(code(p))?'':` (${code(p)})`}: ${p.u==null?T('السعر بالاتصال','price on request'):plain(p.u*q,pl(p,q))}`)});L.push('———',`= ${plain(t.u,t.l)}${t.ask?` ${T('والباقي بالاتصال','plus items on request')}`:''}`,'',W.find(x=>x[0]==F.w.value)[1]);L.push(T('الدفع: بالليرة السورية','Payment: Syrian pounds'));if(F.n.value.trim())L.push(T('الاسم: ','Name: ')+F.n.value.trim());if(F.t.value.trim())L.push(T('الموبايل: ','Mobile: ')+F.t.value.trim());if(F.o.value.trim())L.push(T('ملاحظة: ','Note: ')+F.o.value.trim());$('#msg').innerHTML=L.map(x=>`<span dir="auto">${esc(x)||' '}</span>`).join('')}
+function draw(){const t=tot();$('#co').hidden=!t.n;$('#nil').hidden=!!t.n;$('#col').innerHTML=column();$('#ask').textContent=t.ask?askN(t.ask):'';$('#oth').innerHTML=t.u?T('يعني تقريباً ','That’s about ')+other(t.u,t.l):'';msg();sync()}
+F.oninput=()=>{const d=Object.fromEntries(new FormData(F));mem.set('form',d);$('#er').textContent='';msg()};
+F.onsubmit=e=>{e.preventDefault();const n=F.n.value.trim(),t=F.t.value.replace(/[^\d+]/g,'');if(!n||!/^(\+?963|0)?9\d{8}$/.test(t)){$('#er').textContent=!n?T('اكتب اسمك، ليعرفوا مين عم يحكوا.','Add your name so they know who they’re talking to.'):T('الرقم مو كامل. لازم يكون متل 09XX XXX XXX.','That number looks incomplete. It should look like 09XX XXX XXX.');F[n?'t':'n'].focus();return}demo()};
+['cart','cur'].forEach(e=>document.addEventListener(e,draw));draw();start();
+</script>
+</body>
+</html>
