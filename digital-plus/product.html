@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>المنتج، تصميم مقترح لـDigital Plus</title>
+<meta name="description" content="تصميم مقترح لمتجر Digital Plus من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="المنتج، تصميم مقترح لـDigital Plus">
+<meta property="og:description" content="تصميم مقترح لمتجر Digital Plus من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(JSON.parse(localStorage.getItem('dps-night')))document.documentElement.setAttribute('data-night','')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body data-page="prod">
+<div id="hd"></div>
+<main>
+<div id="pg"></div>
+<dialog id="zoom" class="wide big1" aria-label="الصورة كبيرة" data-en-label="Large photo"><div class="dh"><h2 id="zt"></h2><button class="ib" data-close id="zx"></button></div><div class="zz"><img id="zi" alt=""></div></dialog>
+</main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="site.js"></script><script src="core.js"></script><script src="logo.js"></script><script src="ui.js"></script>
+<script>
+const p=by(Qs.get('id'))||P[0],k=kind(p.k),ims=p.im,hasF=p.F&&!p.F.ex&&SLOTS.some(s=>s.k==p.k)&&partsOf(p.k).includes(p);
+document.title=en?`${p.n}, design proposal for Digital Plus`:`${p.n}، تصميم مقترح لـDigital Plus`;
+/* شو بينزاد معه: حسب النوع، والقطع حسب السوكيت ونوع الرام */
+const WITH={nb:['mouse','bag','hub','head','mon','power'],pc:['mon','mouse','kb','net','head'],mon:['hub','kb','mouse','pc'],hand:['head','power','hub'],proj:['hub','audio','bag'],gpu:['psu','case','mon'],cpu:['board','cool','ram'],board:['cpu','ram','ssd','case'],ram:['board','ssd'],ssd:['board','nas'],psu:['case','gpu'],cool:['cpu','case'],case:['cool','psu','board'],mouse:['gear','kb','head'],kb:['mouse','gear','head'],head:['mouse','kb'],gear:['mouse','kb','head'],net:['nas','hub'],nas:['hdd','net'],hdd:['nas'],power:['hub','bag','audio'],hub:['power','mouse'],audio:['power','bag'],bag:['power','mouse','hub']}[p.k]||[];
+const fits=x=>{if(x.k=='bag'&&!/bag|pack|Bag/i.test(x.te||''))return false;if(!hasF||!SLOTS.some(s=>s.k==x.k))return true;if(!x.F||x.F.ex)return false;return !checks({[p.k]:p.id,[x.k]:x.id}).some(c=>c.st=='bad'||c.st=='warn')};
+const add=WITH.flatMap(w=>{const l=P.filter(x=>x.k==w&&x.u&&!x.no&&fits(x)&&x.id!=p.id).sort((a,b)=>a.u-b.u),i=p.u?Math.min(l.length-1,Math.floor(l.length*Math.min(.6,p.u/4000))):0;return l.slice(i,i+(WITH.length<4?2:1))}).slice(0,6);
+const sim=P.filter(x=>x.k==p.k&&x.id!=p.id).sort((a,b)=>Math.abs((a.u??0)-(p.u??0))-Math.abs((b.u??0)-(p.u??0))).slice(0,4);
+const vl=v=>{const a=sv(v).split(' | ');return a.map(x=>`<span dir="auto">${esc(x)}</span>`).join('')+(a.length>4?`<button class="mr" dir="${en?'ltr':'rtl'}">${PLUS}${T(`${a.length-4} كمان`,`${a.length-4} more`)}</button>`:'')};
+$('#pg').innerHTML=`<nav class="crb" aria-label="${T('مكانك','You are here')}"><a href="index.html">${T('الرئيسية','Home')}</a><a href="category.html?k=${p.k}">${kn(p.k)}</a><span><bdi>${esc(p.m||p.id)}</bdi></span></nav>
+<section class="pd" style="margin-top:0"><div><div class="stg" data-main id="stg">${img(p,'fetchpriority="high"')}</div>${ims.length>1||p.d3?`<div class="th" role="group" aria-label="${T('صور المنتج','Photos')}">${ims.map((x,i)=>`<button data-im="${i}" aria-pressed="${!i}" aria-label="${T('صورة ','Photo ')+(i+1)}"><img src="img/${x}.webp" alt=""></button>`).join('')}${p.d3?`<button class="t3" data-im="3d" aria-pressed="false">3D</button>`:''}</div>`:''}</div>
+<div class="pi"><p class="ty">${ty(p)}</p><h1><bdi>${esc(nm(p))}</bdi></h1><p class="md"><button data-copy="${esc(code(p))}">${num(p)}${ic('copy')}</button><span class="${p.no?'out':''}">${p.no?T('مو متوفر هلق','Out of stock'):T('متوفر','In stock')}</span>${p.w?`<span>${T(`كفالة ${p.w} شهر`,`${p.w}-month warranty`)}</span>`:''}</p>
+<div class="add" id="add"></div><div class="ac pa"><button class="b" data-add="${p.id}" data-off="${T('زيدها على مجموعي','Add to my sum')}" data-on="${T('صارت بمجموعك، شوفه','In your sum, view it')}"></button><button class="b g" data-demo>${T('اسأل عالواتساب','Ask on WhatsApp')}</button></div>
+<div class="lks"><button data-wish="${p.id}">${ic('heart')}${T('المفضلة','Save')}</button><label class="ck"><input type="checkbox" data-pick="${p.id}"><span>${T('حطّه بالمقارنة','Compare it')}</span></label>${hasF?`<a href="build.html?b=${p.id}">${ic('pc')}${T('ركّب جهاز عليه','Build around it')}</a>`:''}</div></div></section>
+${p.eq?.length>1?`<section aria-labelledby="t1"><h2 id="t1">${T('شو جواته؟','What’s inside?')}</h2><p class="fx" dir="ltr">${p.eq.map((x,i)=>`${i?PLUS:''}<span>${esc(x)}</span>`).join('')}</p></section>`:''}
+${p.sp.length||p.de?`<section aria-labelledby="t2"><h2 id="t2">${T('المواصفات','Specifications')}</h2><dl class="spc">${p.sp.map(([a,e,v])=>`<div><dt>${T(a,e)}</dt><dd>${vl(v)}</dd></div>`).join('')}<div><dt>${T('رقم المنتج','Item no.')}</dt><dd>${p.id}</dd></div></dl>${p.de?`<p class="shd" lang="en">${esc(p.de)}</p>`:''}</section>`:''}
+${add.length?`<section aria-labelledby="t3"><h2 id="t3">${T('شو بينزاد معه؟','What goes with it?')}</h2><ul class="adl" id="adl"></ul></section>`:''}
+${sim.length?`<section aria-labelledby="t4"><h2 id="t4">${T('قريب منه','Similar')}</h2><div class="tls" style="margin-top:26px" id="sim"></div></section>`:''}`;
+function sumB(){const t=tot(),q=cart.get(p.id)||0,bu=t.u-(p.u||0)*q,bl=t.l-pl(p,q),r=(i,d,v,c='')=>`<div class="${c}"><i>${i}</i><dt>${d}</dt><dd>${v}</dd></div>`;
+  $('#add').innerHTML=`<dl>${bu?r('',T('مجموعك هلق','Your sum now'),money(bu,bl)):''}${r(p.u==null?'':PLUS,q>1?T(`هالقطعة × ${q}`,`This piece × ${q}`):T('هالقطعة','This piece'),(p.o?`<s>${was(p)}</s>`:'')+(q>1&&p.u!=null?money(p.u*q,pl(p,q)):cost(p)),'me')}${bu&&p.u!=null?r(EQ,q?T('مجموعك معها','With it'):T('بيصير','Becomes'),money(bu+p.u*(q||1),bl+pl(p,q||1)),'eqq'):''}${!bu&&p.u!=null?r('',T('يعني تقريباً','That’s about'),other(p.u,p.l)):''}</dl>`;
+  if($('#adl'))$('#adl').innerHTML=add.map(x=>`<li data-item><a class="mi" href="${url(x)}">${img(x)}</a><div class="ln"><a href="${url(x)}"><bdi>${esc(nm(x))}</bdi></a><b>+ ${cost(x)}</b></div><button class="pl" data-add="${x.id}" data-icon>${PLUS}</button></li>`).join('')}
+const sims=()=>{if($('#sim'))$('#sim').innerHTML=sim.map(x=>tile(x)).join('')};
+let at=0;const show=i=>{at=i;const s=$('#stg');$$('.th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.im==String(i)));$('.d3',s)?.remove();$('img',s).hidden=i=='3d';if(i=='3d'){const d=document.createElement('div');d.className='d3';s.append(d);view3d(d,p)}else $('img',s).src=src(p,i)};
+document.addEventListener('click',e=>{const r=e.target.closest('.mr');if(r)r.parentNode.classList.add('al');const t=e.target.closest('[data-im]');if(t)show(t.dataset.im=='3d'?'3d':+t.dataset.im);else if(e.target.closest('#stg img')){$('#zi').src=src(p,at);$('#zi').alt=nm(p);$('#zt').textContent=code(p);$('#zoom').classList.remove('z2');$('#zoom').showModal()}else if(e.target.id=='zi')$('#zoom').classList.toggle('z2')});
+$('#zx').innerHTML=ic('x');$('#zx').setAttribute('aria-label',T('سكّر','Close'));['cart','cur'].forEach(e=>document.addEventListener(e,()=>{sumB();sync()}));document.addEventListener('cur',()=>{sims();sync()});sumB();sims();start();
+</script>
+</body>
+</html>

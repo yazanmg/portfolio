@@ -39,7 +39,7 @@ document.currentScript.insertAdjacentHTML('afterend',`<svg width="0" height="0" 
 <symbol id="bank" viewBox="0 0 140 120"><path class="f-dev3" d="M96 18l8 6v88l-8 8z"/><rect class="f-dev" x="42" y="14" width="56" height="106" rx="11"/><path class="f-blk" d="M52 14h14v5H52zM74 14h14v5H74z"/><g class="led"><circle cx="58" cy="36" r="3"/><circle cx="66" cy="36" r="3"/><circle cx="74" cy="36" r="3"/><circle cx="82" cy="36" r="3" opacity=".3"/></g><path d="M73 58L58 82h11l-3 18 16-25H70z" fill="#F28A2E"/></symbol>
 <symbol id="screen" viewBox="0 0 140 120"><rect class="f-blk" x="6" y="18" width="128" height="80" rx="5"/><rect class="f-screen" x="11" y="23" width="118" height="68" rx="2"/><path d="M11 91V74c34-24 60 6 118-34v51z" fill="#F28A2E"/><path class="f-blk" d="M62 98h16v16H62z"/><path class="f-blk2" d="M42 114h56v6H42z"/></symbol>
 </defs></svg>
-<p class="note">تصميم مقترح من أعمالنا، مو الموقع الرسمي لـDigitech. المنتجات والأسعار للتجربة.</p>
+<p class="note">تصميم مقترح من أعمالنا، مو الموقع الرسمي للشركة. المنتجات والأسعار للتجربة.</p>
 <header><div class="wrap bar">
   <a class="logo" href="index.html" aria-label="Digitech، الصفحة الرئيسية">${LOGO}</a>
   <form class="search" role="search" action="category.html"><label class="sr" for="s">ابحث عن منتج</label><input id="s" name="q" type="search" placeholder="دوّر على راوتر، UPS، لابتوب" autocomplete="off"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5L20 20"/></svg><div class="sug" id="sug" hidden></div></form>
@@ -56,6 +56,7 @@ function foot(){
     <div><h3>الأقسام</h3><ul class="two">${CATS.map(c=>`<li><a href="category.html?c=${c.k}">${c.n}</a></li>`).join('')}<li><a href="build.html">جمّع كمبيوترك</a></li><li><a href="compare.html">قارن منتجين</a></li></ul></div>
     <div><h3>تابعنا</h3><ul><li><a href="https://www.facebook.com/DigiTech.Store" rel="noopener">فيسبوك</a></li><li><a href="https://www.instagram.com/digitech.syr/" rel="noopener">إنستغرام</a></li><li><a href="https://whatsapp.com/channel/0029VbBXXgTEFeXuRv7g5p1y" rel="noopener">قناة واتساب</a></li></ul></div>
   </div>
+  <a class="by" href="tel:+963991146677" aria-label="تصميم وبرمجة المهندس يزن عرفه، 0991146677"><span class="who"><small>تصميم وبرمجة</small><b>المهندس يزن عرفه</b></span><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="w" pathLength="1" d="M100 86C82 -14 18 -14 0 86"/><path class="m" pathLength="1" d="M100 50C35 50 0 62 0 110"/></svg><b class="tel ltr">0991146677</b></a>
 </div></footer>
 <nav class="tabs" aria-label="التنقل">
   <a href="index.html"${page=='home'?' aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>الرئيسية</a>
@@ -64,6 +65,7 @@ function foot(){
   <a href="build.html"${page=='build'?' aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="3.2"/><path d="M9 7h6"/></svg>جمّع</a>
   <a href="checkout.html"${page=='out'?' aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6z"/></svg><span class="count" data-count>0</span>طلبي</a>
 </nav><div class="toast" id="toast" role="status"></div>`);
+  const by=$('.by');if('IntersectionObserver' in window){by.classList.add('off');new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){by.classList.remove('off');o.disconnect()}},{threshold:.6}).observe(by)}
 }
 let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),4200)};
 const hooks={paint:[],cart:[],add:[],power:[]}, run=k=>hooks[k].forEach(h=>h());

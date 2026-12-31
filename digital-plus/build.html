@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>ركّب جهازك، تصميم مقترح لـDigital Plus</title>
+<meta name="description" content="تصميم مقترح لمتجر Digital Plus من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<meta property="og:title" content="ركّب جهازك، تصميم مقترح لـDigital Plus">
+<meta property="og:description" content="تصميم مقترح لمتجر Digital Plus من أعمالنا. مو الموقع الرسمي، والمنتجات والأسعار للتجربة.">
+<script>try{if(JSON.parse(localStorage.getItem('dps-night')))document.documentElement.setAttribute('data-night','')}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300..700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="build.css">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+</head>
+<body data-page="build">
+<div id="hd"></div>
+<main>
+<div class="bh"><h1 data-en="A long sum, and every part fits.">جمع طويل، وكل قطعة بتركب.</h1><div class="bh2"><button class="b g" id="auto"></button></div></div>
+<div class="str" role="tablist" aria-label="القطع" data-en-label="Parts" id="str"></div>
+<div class="bg"><section class="bl" aria-labelledby="sn" id="bl"><div class="bt"><div><h2 id="sn"></h2><p class="lead" id="sd"></p></div><div class="bo"><label class="stk"><input type="checkbox" id="fo" checked><span data-en="Only what fits">بس اللي بيركب</span></label><label><span class="sr" data-en="Sort">الترتيب</span><select id="bs"></select></label></div></div><ul class="opt" id="opt"></ul></section>
+<aside class="bs" aria-label="مجموع الجهاز" data-en-label="PC total"><ol class="bcol" id="bcol"></ol><div class="tt"><span id="be"></span><div><b class="n" id="bt"></b><small id="ba"></small></div></div><p class="also" id="bw" role="status"></p><ul class="chk" id="chk"></ul><div class="ac"><button class="b" id="buy"></button><button class="b g" id="shr" data-en="Copy the link">انسخ الرابط</button></div><button class="lk" id="cl" data-en="Start over">ابدأ من جديد</button></aside></div>
+</main>
+<div id="ft"></div>
+<script src="data.js"></script><script src="site.js"></script><script src="core.js"></script><script src="logo.js"></script><script src="ui.js"></script>
+<script>
+let B=openB(Qs.get('b')||mem.get('build','')),at=SLOTS.find(s=>B[s.k]==null)?.k||'case',so='up';$('#be').innerHTML=EQ;$('#auto').innerHTML=PLUS+T('كمّلّي الباقي','Fill in the rest');
+$('#bs').innerHTML=[['up','الأرخص أول','Cheapest first'],['dn','الأغلى أول','Most expensive first']].map(([v,a,e])=>`<option value="${v}">${T(a,e)}</option>`).join('');
+const RK={bad:0,warn:1,need:2,ask:3,ok:4},worst=(b,k)=>checks(b).filter(c=>c.ks.includes(k)).sort((a,z)=>RK[a.st]-RK[z.st])[0],LB={ok:[T('بتركب','Fits'),PLUS],warn:[T('بتركب، بس انتبه','Fits, with a note'),'!'],bad:[T('ما بتركب','Doesn’t fit'),MIN],need:[T('ناقص شي','Something’s missing'),'!'],ask:[T('المحل بيتأكد','The shop will check'),T('؟','?')]};
+const plB=b=>SLOTS.reduce((a,{k})=>a+(b[k]!=null?pl(by(b[k]),qOf(b,k)):0),0);
+function draw(){const n=SLOTS.filter(s=>B[s.k]!=null).length,ck=checks(B),w=watts(B);mem.set('build',packB(B));history.replaceState(null,'',n?'?b='+packB(B):location.pathname);
+  $('#str').innerHTML=SLOTS.map(s=>{const p=B[s.k]!=null&&by(B[s.k]),c=p&&worst(B,s.k);return`<button role="tab" data-s="${s.k}" aria-selected="${s.k==at}" class="${p?'has':''} ${c&&(c.st=='bad'||c.st=='need')?'bad':''}"><span class="sp">${p?img(p,''):PLUS}</span><b>${s.n}</b></button>`}).join('');
+  $('#bcol').innerHTML=SLOTS.map((s,i)=>{const p=B[s.k]!=null&&by(B[s.k]);return`<li class="${p?'':'no'}"><i>${i?PLUS:''}</i><button data-s="${s.k}"><small>${s.n}</small>${p?`<bdi>${esc(p.m||p.n)}${qOf(B,s.k)>1?' × 2':''}</bdi>`:`<span>${T('لسا','Not yet')}</span>`}</button><b>${p?(p.u==null?T('بالاتصال','On request'):money(p.u*qOf(B,s.k),pl(p,qOf(B,s.k)))):''}</b>${p?`<button class="ib" data-rm="${s.k}" aria-label="${T('شيل ','Remove ')+esc(nm(p))}">${ic('x')}</button>`:'<span></span>'}${s.k=='ram'&&p&&p.F.st==1?`<label class="stk x2"><input type="checkbox" id="x2"${B.x2?' checked':''}>${T('قطعتين بدل وحدة','Two sticks')}</label>`:''}</li>`}).join('');
+  odoM($('#bt'),costB(B),plB(B));$('#ba').textContent=askB(B)?askN(askB(B)):'';const lf=left(B);$('#bw').innerHTML=!n?T('الصفر بداية حلوة. اختار العلبة.','Zero is a good start. Pick a case.'):[w?T(`بياخد لحد ${w} واط`,`Draws up to ${w}W`):'',lf.length?T(`ناقص: ${lf.map(s=>s.n).join('، ')}`,`Still to add: ${lf.map(s=>s.n).join(', ')}`):T('الجهاز كامل','The PC is complete')].filter(Boolean).join(T('، و','. ')).replace('، وناقص','. ناقص').replace('، والجهاز كامل','. الجهاز كامل');
+  $('#chk').innerHTML=[...ck].sort((a,b)=>RK[a.st]-RK[b.st]).map(c=>`<li class="${c.st}"><i>${LB[c.st][1]}</i><span>${lt(c.t)}</span></li>`).join('');const bad=ck.some(c=>c.st=='bad');$('#buy').disabled=!n||bad;$('#buy').textContent=bad?T('في قطعة ما بتركب','A part doesn’t fit'):T('زيد الجهاز على مجموعي','Add the PC to my sum');$('#shr').disabled=!n;$('#cl').hidden=!n;$('#auto').disabled=!lf.length;list()}
+function list(){const s=SLOTS.find(x=>x.k==at),c=B[at]!=null?by(B[at]):null;$('#sn').textContent=s.n;$('#sd').textContent=s.d;const on=$('#fo').checked;let l=partsOf(at).map(p=>[p,worst({...B,[at]:p.id},at)]);const all=l.length;if(on)l=l.filter(([p,x])=>x?.st!='bad'||p.id==B[at]);l.sort(([a],[b])=>so=='up'?(a.u??1e9)-(b.u??1e9):(b.u??-1)-(a.u??-1));
+  $('#opt').innerHTML=l.map(([p,x])=>{const sel=p.id==B[at],q=qOf(B,at),d=c&&c.u!=null&&p.u!=null&&!sel?p.u-c.u:null,dv=d!=null?Math.abs(pl(p)-pl(c))*q:0;return`<li><button data-p="${p.id}" aria-pressed="${sel}"><span class="om">${img(p)}</span><span class="on"><bdi>${esc(nm(p).replace(/^ASUS /,''))}</bdi><small>${lt(su(p))}${p.no?` ${T('مو متوفر هلق','Out of stock')}`:''}</small>${x&&x.st!='ok'?`<em class="${x.st}">${lt(x.t)}</em>`:x?`<em>${LB.ok[0]}</em>`:''}</span><span class="op1"><b>${sel||d==null?(p.u==null?T('بالاتصال','On request'):(sel?'':'+ ')+money(p.u*q,pl(p,q))):d==0?T('نفس السعر','Same price'):(d>0?'+ ':'− ')+money(Math.abs(d)*q,dv)}</b>${sel?`<small>${T('مختارة','Chosen')}</small>`:''}</span></button><a class="ib" href="${url(p)}" aria-label="${T('تفاصيل ','Details: ')+esc(nm(p))}">${ic('find')}</a></li>`}).join('')+(on&&l.length<all?`<li class="hid">${T(`خبّينا ${all-l.length} ما بتركب مع اللي اخترته.`,`${all-l.length} hidden because they don’t fit your choices.`)}</li>`:'')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-s],[data-p],[data-rm],#auto,#buy,#shr,#cl');if(!t||t.disabled)return;const d=t.dataset;
+  if(d.s){at=d.s;draw();$(`#str [data-s=${at}]`)?.focus({preventScroll:true});if(innerWidth<1000)$('#bl').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+  else if(d.p){const p=by(d.p),on=B[at]==p.id;if(on)delete B[at];else{B[at]=p.id;const m=$('.om img',t),to=$(`#str [data-s=${at}]`);if(at=='ram'&&p.F.st>1)delete B.x2;if(!calm&&m&&to){const r=to.getBoundingClientRect();if(r.bottom>0)flyR(m,to)}}const nx=!on&&SLOTS.slice(SLOTS.findIndex(s=>s.k==at)+1).concat(SLOTS).find(s=>B[s.k]==null);const pv=at;draw();if(nx&&!on)setTimeout(()=>{if(at==pv){at=nx.k;draw()}},calm?0:750);else $(`#opt [data-p="${p.id}"]`)?.focus({preventScroll:true})}
+  else if(d.rm){delete B[d.rm];if(d.rm=='ram')delete B.x2;at=d.rm;draw()}else if(t.id=='auto'){const b0=SLOTS.filter(s=>B[s.k]!=null).length;B=fillB(B);const n=SLOTS.filter(s=>B[s.k]!=null).length;at=SLOTS.find(s=>B[s.k]==null)?.k||at;draw();toast(n>b0?T(`زدنا ${cnt(n-b0)} بتركب مع بعضها. فيك تبدّل أي وحدة.`,`Added ${cnt(n-b0)} that work together. Swap any of them.`):T('ما لقينا قطع بتركب مع اختياراتك. بدّل وحدة وجرّب.','No parts fit your choices. Swap one and try again.'))}
+  else if(t.id=='buy'){buyB(B);toast(T('صار الجهاز بمجموعك.','The PC is in your sum.'))}else if(t.id=='shr')copy(location.href,T('نسخنا الرابط. اللي بيفتحه بيشوف نفس الجهاز.','Link copied. Whoever opens it sees this PC.'));else{B={};at='case';draw()}});
+document.addEventListener('change',e=>{if(e.target.id=='x2'){e.target.checked?B.x2=1:delete B.x2;draw();$('#x2')?.focus()}});$('#fo').onchange=list;$('#bs').onchange=e=>{so=e.target.value;list()};document.addEventListener('cur',draw);draw();start();
+</script>
+</body>
+</html>
